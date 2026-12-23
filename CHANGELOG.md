@@ -119,3 +119,5 @@
 - ملخص عربي للمرحلة 0 لصاحب المشروع.
 
 لسه مفيش إصدار تطبيق؛ أول إصدار بعد اجتياز بوابات المراحل.
+
+- CI #4 (23/12/2026): all code checks passed; Android build blocked by Maven Central HTTP 429, iOS cancelled (no macOS runner). Re-run triggered at owner request.
