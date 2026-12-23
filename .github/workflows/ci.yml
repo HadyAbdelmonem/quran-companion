@@ -1,0 +1,100 @@
+# Quran Companion CI — Phase 10 version (23 Dec 2026).
+# Prepared for the owner to add as .github/workflows/ci.yml
+# (agent cannot push workflow files, spec §41). NOT YET RUN
+# anywhere; first run is the owner's, after the first approved
+# push (docs/release/first-push-guide-ar.md).
+# Pins: Flutter 3.50.4, Rust 1.100.1, JDK 17 (§42).
+# compileSdk 37 (flutter_local_notifications 23.2.0 requirement)
+# needs Android SDK platform 37 — installed explicitly below;
+# if the sdkmanager package name differs when first run, fix
+# that one line from the error log (do not lower compileSdk).
+# No secrets are used; no licence-restricted dataset is fetched
+# (§42.2). Builds are debug/CI-signed verification builds only
+# (BLD-01/BLD-02); production signing is a HUMAN gate (BLD-03).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          channel: stable
+          cache: true
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+            ~/.gradle/caches
+          key: linux-${{ hashFiles('pubspec.lock', 'rust/Cargo.lock') }}
+          restore-keys: linux-
+      - name: Install Android SDK platform 37 (compileSdk 37)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37" "build-tools;37.0.0" || \
+          yes | sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Restore binary files from text mirrors (snapshot is UTF-8 only)
+        run: python3 tool/restore_binaries.py
+      - run: flutter pub get
+      - name: Full verification (all phases, spec §35)
+        run: bash tool/verify.sh
+      - name: Android debug build (BLD-01, CI signing)
+        run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: ignore
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          channel: stable
+          cache: true
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+            ~/.gradle/caches
+          key: macos-${{ hashFiles('pubspec.lock', 'rust/Cargo.lock') }}
+          restore-keys: macos-
+      - name: Restore binary files from text mirrors (snapshot is UTF-8 only)
+        run: python3 tool/restore_binaries.py
+      - run: flutter pub get
+      - name: iOS no-codesign build (BLD-02)
+        run: flutter build ios --no-codesign --debug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-unsigned-app
+          path: build/ios/iphoneos/Runner.app
+          if-no-files-found: ignore
