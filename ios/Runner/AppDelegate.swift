@@ -24,8 +24,12 @@ import UIKit
   private func registerBackupExclusionChannel(
     _ engineBridge: FlutterImplicitEngineBridge
   ) {
-    let registrar = engineBridge.pluginRegistry.registrar(
-      forPlugin: "QuranCompanionBackupExclusion")
+    guard
+      let registrar = engineBridge.pluginRegistry.registrar(
+        forPlugin: "QuranCompanionBackupExclusion")
+    else {
+      return
+    }
     let channel = FlutterMethodChannel(
       name: "quran_companion/backup",
       binaryMessenger: registrar.messenger())

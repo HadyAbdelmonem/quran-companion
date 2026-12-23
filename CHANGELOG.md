@@ -121,3 +121,5 @@
 لسه مفيش إصدار تطبيق؛ أول إصدار بعد اجتياز بوابات المراحل.
 
 - CI #4 (23/12/2026): all code checks passed; Android build blocked by Maven Central HTTP 429, iOS cancelled (no macOS runner). Re-run triggered at owner request.
+
+- CI #5 fix: gradle.beforeProject compileSdk 37 forcing (afterEvaluate already-evaluated error); iOS registrar optional unwrap.
