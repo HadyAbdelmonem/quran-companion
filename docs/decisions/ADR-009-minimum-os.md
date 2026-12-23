@@ -1,12 +1,12 @@
-# ADR-009: Minimum Android API 24 / iOS 15
+# ADR-009: Minimum Android API 24 / iOS 15.4
 
-- **Status:** Accepted-by-spec (D-06), Phase 0: Flutter floor exactly API24/iOS15; Tilawa needs iOS 15.4, flutter_onnxruntime iOS 16 — owner decision pending, default stays D-06 with AI deferred
+- **Status:** Amended 23 December 2026 by owner decision: iOS floor raised 15.0 → 15.4 (Tilawa requirement, proven by CI run #1 failure); Android API 24 unchanged. Historical: D-06 default was iOS 15, flutter_onnxruntime would need iOS 16 if ever adopted.
 - **Date:** 23 December 2026
 - **Spec:** `MASTER_SPECIFICATION.md` v4.1
 
 ## Decision
 
-Raise only if the recitation runtime or a critical dependency requires it, with documented evidence and owner decision.
+Raise only if the recitation runtime or a critical dependency requires it, with documented evidence and owner decision. That happened: CI run #1 (51393992924) failed because tilawa-sdk requires iOS 15.4; owner chose 15.4 on 23 December 2026, applied to all IPHONEOS_DEPLOYMENT_TARGET entries.
 
 ## Consequences
 

@@ -12,17 +12,25 @@ No account, no backend, no analytics; core features work offline.
 
 ## الحالة الحالية — Current status
 
-**المراحل 0–10 منجزة محليًا (23 ديسمبر 2026)، دون أي نشر أو رفع.**
-التطبيق كامل البنية (قارئ/ورد/ختمة/صوت/تسميع ذاتي ومحرك خلف
-بوابات/حفظ/أذكار/تذكيرات/إنجليزي) لكنه **غير جاهز للنشر العام**:
-محتوى المصحف الرسمي وترخيص الصوت وبذرة الأذكار وفحوصات الجهاز
-وقرارات صاحب المشروع لسه عوائق — الحكم الكامل في
-`docs/phase7/ملخص-المرحلة-7.md`.
+**المراحل 0–11 منجزة (23 ديسمبر 2026)، دون أي نشر عام.**
+لقطة الرفع اترفعت على GitHub (`5563f7b`)، وصاحب المشروع ضاف
+ملف CI بنفسه (`2990a01`) وتشغيل CI رقم ١ **قيد المتابعة**
+(نتيجته عند المنسّق، مش مدّعاة هنا). الإصدار الحالي
+`0.2.0+2`، والاختبارات: Flutter ‏207 وRust ‏13 وبايثون 58
+وتدقيق أمان 35/35. التطبيق كامل البنية (قارئ/ورد/ختمة/صوت/
+تسميع ذاتي ومحرك خلف بوابات/حفظ/أذكار/تذكيرات/إنجليزي) لكنه
+**غير جاهز للنشر العام**: محتوى المصحف الرسمي وترخيص الصوت
+وبذرة الأذكار وفحوصات الجهاز وقرارات صاحب المشروع لسه
+عوائق — الحكم الكامل في `docs/phase11/ملخص-المرحلة-11.md`.
 
-Phases 0–10 are complete locally (23 Dec 2026), nothing published
-or pushed. The app is structurally complete but **not ready for
-public release**: official Mushaf content, audio licence, adhkar
-seed, device gates and owner decisions remain blockers. See
+Phases 0–11 are complete (23 Dec 2026), nothing published
+publicly. The upload snapshot is pushed (`5563f7b`); the owner
+added the CI file himself (`2990a01`) and CI run #1 is **being
+followed up** (no result claimed here). Version `0.2.0+2`;
+tests: Flutter 207, Rust 13, Python 58, security audit 35/35.
+The app is structurally complete but **not ready for public
+release**: official Mushaf content, audio licence, adhkar seed,
+device gates and owner decisions remain blockers. See
 `PROJECT_STATUS.md`.
 
 ## المواصفة — Specification
@@ -38,7 +46,7 @@ Rust، أندرويد وآيفون، مصحف المدينة حفص، عمل د�
 - Flutter + Dart (واجهة عربية RTL أولًا + إنجليزي)
 - Rust core عبر `flutter_rust_bridge` (سلامة النص، البحث، جدولة المراجعة)
 - Drift + SQLite محليًا، Riverpod، GoRouter
-- الحد الأدنى الافتراضي: Android API 24 / iOS 15 (D-06)
+- الحد الأدنى: Android API 24 / iOS 15.4 (قرار صاحب المشروع 23 ديسمبر 2026؛ شرط Tilawa)
 - الإصدارات المثبتة بالدليل في `docs/phase0/TOOLCHAIN_MATRIX.md`
 
 ## التشغيل — Setup
@@ -76,8 +84,8 @@ Rust، أندرويد وآيفون، مصحف المدينة حفص، عمل د�
 | `LICENSES.md` | جرد تراخيص كل مكتبة وأصل |
 | `HUMAN_TASKS.md` | اللي محتاجينه من صاحب المشروع |
 | `AGENTS.md` | قواعد الشغل لأي وكيل برمجة |
-| `docs/phase0/` … `docs/phase10/` | تقارير وملخصات المراحل بالعربي |
-| `docs/owner/` | أدلة صاحب المشروع خطوة بخطوة: أرشيف المصحف، خطابات الإذن، تجربة الموبايل والتسميع، أول رفع وCI |
+| `docs/phase0/` … `docs/phase11/` | تقارير وملخصات المراحل بالعربي |
+| `docs/owner/` | أدلة صاحب المشروع خطوة بخطوة: أرشيف المصحف، خطابات الإذن، تجربة الموبايل والتسميع، أول رفع وCI، تحميل وتثبيت الموبايل |
 | `docs/improvement/` | دورات التحسين المستمرة: تدقيق parity وملخصات عربية |
 | `docs/release/` | مسودات الإصدار: خصوصية/متاجر/توقيع/أول رفع (غير منشورة) |
 | `docs/security/` | قوائم سماح الأذونات والشبكة (PR-01/PR-03) |

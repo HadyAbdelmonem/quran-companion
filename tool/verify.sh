@@ -93,7 +93,7 @@ fi
 # honestly, CI/owner Windows must cover BLD-01).
 SDK37=""
 for d in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Android/Sdk" "$HOME/toolchains/android-sdk"; do
-  [ -n "$d" ] && [ -d "$d/platforms/android-37" ] && SDK37="$d"
+  [ -n "$d" ] && { [ -d "$d/platforms/android-37" ] || [ -d "$d/platforms/android-37.0" ]; } && SDK37="$d"
 done
 if command -v flutter >/dev/null 2>&1 && [ -n "$SDK37" ]; then
   run "android debug build" flutter build apk --debug

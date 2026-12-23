@@ -1,6 +1,6 @@
 # Verification Report
 
-Generated skeleton 23 December 2026 (Phase 0); updated through Phase 7 and Improvement Cycle 1, 23 December 2026. Source: `MASTER_SPECIFICATION.md` §28 + §46.
+Generated skeleton 23 December 2026 (Phase 0); updated through Phase 10 and the Phase 11 acceptance audit, 23 December 2026. Source: `MASTER_SPECIFICATION.md` §28 + §46.
 Statuses allowed (§27): `PASS` / `FAIL` / `NOT_RUN` / `PENDING_HUMAN` / `BLOCKED`.
 `PASS` requires command/procedure, date, commit hash and log/screenshot path. No check is PASS at Phase 0 skeleton creation except where evidence is recorded below; `tool/verify.sh` (§35) runs the checks; this file is updated by hand with the evidence (it is not regenerated).
 
@@ -65,7 +65,7 @@ Statuses allowed (§27): `PASS` / `FAIL` / `NOT_RUN` / `PENDING_HUMAN` / `BLOCKE
 | PR-06 | 6 | AUTO | PASS | 23 Dec 2026 Phase 6 (local, commit in PROJECT_STATUS): flutter test 125 passed (25 new: 18 unit phase6_test.dart + 7 widget phase6_widget_test.dart); analyze clean; cargo 10; python content 14 + adhkar seed 8 — [PR-06] full clear test: notifications cancelled, all user tables empty (bookmarks/notes/progress/khatma/achievements/memorization/adhkar favourites+counters+history/reminders/settings/audio tracks/model assets/recitation sessions), audio/model/recording files deleted, settings reset, Qur'an ayahs + adhkar content rows remain | "Clear all local data" removes bookmarks, notes, progress, reviews, sessions, recordings, downloads, models, reminders and their notifications, adhkar history, favorites and counters, and resets settings. It also clears the v4/v4.1 user tables: `reading_days`, `reading_events`, `khatma_plans`, `khatma_read_pages`, `completed_pages`, `achievements` and `favorite_surahs`. Qur'an text and adhkar content stay. |
 | PF-01 | 7 | DEVICE | PENDING_HUMAN | 23 Dec 2026 Phase 7 VM proxies only (docs/phase7/SECURITY_PERFORMANCE_AUDIT.md): synthetic search median 66.4ms (<300ms), DB open+page query 8ms; cold-start/swipe/audio-start/30-min/size need reference devices + builds — DEVICE targets unmeasured | All targets in §29 are measured and met. |
 | PR-07 | 7 | DEVICE | PENDING_HUMAN | 23 Dec 2026 Phase 7: automated part done (rules/flags fixed+audited PR-04, restore-simulation test, PR-06 clear-all re-verified); real backup/restore/device-transfer on phones still DEVICE | After backup/restore or device transfer, study data returns and nothing excluded in §26.2 does. |
-| BLD-03 | 7 | HUMAN | PENDING_HUMAN | — | Production-signed builds install and run on real devices. |
+| BLD-03 | 7 | HUMAN | PENDING_HUMAN | HUMAN/DEVICE: no production signing keys, store accounts or signed builds exist; signing guide prepared (docs/release/), owner creates and keeps keys | Production-signed builds install and run on real devices. |
 | WI-01 | 2 | AUTO | PASS | 23 Dec 2026 Phase 2 (local, commit in PROJECT_STATUS): [WI-01] flutter tests: dwell >=3s counts, quick flip does not, same page once/day, ayah-unit credit, repository persistence | Wird progress counts only pages meeting the dwell rule; quick flipping does not complete the wird. |
 | WI-02 | 2 | AUTO | PASS | 23 Dec 2026 Phase 2 (local, commit in PROJECT_STATUS): [WI-02] flutter tests: month/year/leap/DST-boundary streak math over reading_days keys | Streak/longest-streak math passes month, year and DST boundary cases over `reading_days`. |
 | WI-03 | 5 | AUTO | PASS | 23 Dec 2026 Phase 5 (local, commit in PROJECT_STATUS): flutter test 100 passed incl. phase5_test.dart + phase5_widget_test.dart; cargo quran_core 10; analyze clean — [WI-03] 30/60/90/custom (days, pages/day, target date, start page), expected page, ahead/behind + due-today neutral math, projected finish, pause excludes days from expected/projected, khatma_count_out_of_order true/false (out-of-order still counts wird/streak), completion records history + new plan offered | A 30-day khatma plan computes daily target, ahead/behind and projected finish correctly from reading history. |
@@ -73,9 +73,9 @@ Statuses allowed (§27): `PASS` / `FAIL` / `NOT_RUN` / `PENDING_HUMAN` / `BLOCKE
 | WI-05 | 2 | AUTO | BLOCKED | 23 Dec 2026 Phase 2 (local, commit in PROJECT_STATUS): mechanism PASS with temporary test fixture only ([WI-05]: stable in day, changes next day, shipped seed empty, home honest-empty); criterion needs owner-approved >=90 references (§36) + dataset text | Ayah of the day is stable within a local day, changes next day, and its text comes from `ayahs`. |
 | DS-01 | 1 | HUMAN | PASS | Owner approval 23 Dec 2026: Hady approved DS-01 v3 design («تمام اعتمد وكمل علي التصميم»); Phase 2 screens implement v3 literally. DS-02 (TalkBack/VoiceOver DEVICE, Phase 6) NOT approved/passed by this | Owner approves the §40.1 design deliverable before Phase 2 screens are built. |
 | DS-02 | 6 | DEVICE | PENDING_HUMAN | DEVICE: TalkBack/VoiceOver scripted flows (reader/player/counter) not run — no device in VM; automated semantics/tap-target/200% evidence under UI-02 only | TalkBack and VoiceOver scripted flows pass for reader, player and counter. |
-| GT-01 | 1 | HUMAN | PENDING_HUMAN | — | Owner approval recorded before the first push; no push exists without it. |
+| GT-01 | 1 | HUMAN | PENDING_HUMAN | HUMAN: snapshot push + CI run are coordinator-owned (23 Dec 2026); the owner-approval record for that push must be entered by the coordinator/owner — this audit does not claim a HUMAN gate (§27) | Owner approval recorded before the first push; no push exists without it. |
 | EN-01 | 0 | AUTO | PASS | docs/phase0/TOOLCHAIN_MATRIX.md (checked official sources 23 Dec 2026; Flutter 3.50.4 verified via official releases JSON; VM audit commands run 23 Dec 2026; build-location decision §42) | Toolchain matrix and build-location decision (§42) are documented with checked sources. |
-| EN-02 | 1 | HUMAN | PENDING_HUMAN | — | Owner runs the app on his Android phone following `docs/setup-windows-ar.md`. |
+| EN-02 | 1 | HUMAN | PENDING_HUMAN | HUMAN/DEVICE: owner has not yet run the app on his Android phone via docs/setup-windows-ar.md (needs Windows + Android SDK platform 37) | Owner runs the app on his Android phone following `docs/setup-windows-ar.md`. |
 | RL-01 | 7 | HUMAN | PENDING_HUMAN | Distribution intent (D-18) + code licence (D-19) + name/bundle-ID (D-20/D-23) undecided; release docs prepared, nothing published | Distribution intent and code licence decided and recorded (§43) before any public release. |
 | RL-02 | 7 | AUTO | PASS | 23 Dec 2026 Phase 7 (local, commit in PROJECT_STATUS): flutter test 132, analyze clean, cargo 10, python 14+8+6, tool/security_audit.py 35 checks PASS — docs/release/data-safety-and-privacy-labels.md + privacy-policy.md name both allowlisted hosts and every allowlisted permission, no-data-collected/shared; security_audit enforces the match | Store privacy declarations match the network/permission allowlists (PR-01/PR-03). |
 | NT-01 | 6 | DEVICE | PENDING_HUMAN | 23 Dec 2026 Phase 6 (local, commit in PROJECT_STATUS): flutter test 125 passed (25 new: 18 unit phase6_test.dart + 7 widget phase6_widget_test.dart); analyze clean; cargo 10; python content 14 + adhkar seed 8 — logic AUTO evidence: days_mask/multiple-per-type, quiet-hours skip/defer incl. overnight + Sunday wrap, wall-clock next occurrence, TZDateTime DST cases (America/New_York, Africa/Cairo), weekly dayOfWeekAndTime scheduling in device IANA zone, app-start re-sync. DEVICE still required: real reminder firing after a time-zone change on owner's phone | Reminder fires at the set local time after a time-zone change; permission asked only on creation. |
@@ -112,8 +112,8 @@ Statuses allowed (§27): `PASS` / `FAIL` / `NOT_RUN` / `PENDING_HUMAN` / `BLOCKE
 - RC-04/RC-05/RC-09 remain PENDING_HUMAN: §30 thresholds
   (≤1 false warning/5 min, ≥80% deliberate mistakes caught, ≥90%
   warnings real, analysis faster than recording) are unmeasured on
-  devices; teacher approval pending; iOS 15.4-vs-15.0 floor is an
-  owner decision. Android APK build BLOCKED in VM (Gradle wrapper
+  devices; teacher approval pending; iOS floor decided 15.4 by owner
+  23 December 2026 and applied (build proof pending next CI run). Android APK build BLOCKED in VM (Gradle wrapper
   broken pipe, BLD-01); iOS NOT_RUN (no macOS).
 
 ## DS-01 T-review amendments assessment (23 December 2026, local only, no push)
@@ -289,3 +289,66 @@ NOT ready for public release.
   changed: device/content/licence gates stay PENDING_HUMAN /
   BLOCKED exactly as recorded; nothing pushed or published.
   Summary: `docs/phase10/ملخص-المرحلة-10.md`.
+
+## Phase 11 — acceptance audit, one by one (23 Dec 2026, local)
+
+Walked every criterion in §28 + §46 (73 IDs) against this report,
+`HUMAN_TASKS.md`, `PROJECT_STATUS.md` and `TASKS.md`, then re-ran
+the full verification on HEAD `13cc7b5` plus this audit's test
+file. No design/behaviour change; no push/merge/publish/contact
+by this audit (snapshot push + CI run #1 are coordinator-owned).
+
+Classification of the 73 §28/§46 criteria:
+
+- **PASS (42):** CT-04, RD-01, RD-02, RD-05, BM-01, SH-01, SR-04,
+  AU-01, AU-02, AU-04, AU-05, AU-06, RC-01, RC-02, RC-03, RC-06,
+  RC-07, RC-08, PR-02, PR-05, MM-01, MM-02, MM-03, MM-04, AD-01,
+  AD-04, PR-01, PR-03, PR-04, DB-01, LC-01, UI-01, UI-02, ST-01,
+  PR-06, WI-01, WI-02, WI-03, WI-04, DS-01 (owner approval
+  recorded 23 Dec 2026), EN-01, RL-02.
+- **BLOCKED licence/content/host (14):** CT-01, CT-02, CT-03,
+  CT-06, RD-03, SR-01, SR-02, SR-03, SR-05, SR-06, SR-07
+  (official Mushaf archive/font absent), AD-02 (no approved
+  adhkar seed), WI-05 (no owner ayah-of-day seed ≥90 + dataset),
+  BLD-01 (Android SDK platform 37 absent on this host; CI/owner
+  Windows cover it).
+- **PENDING_HUMAN/DEVICE (16):** CT-05, RD-04, SH-02, AU-03,
+  RC-04, RC-05, RC-09, AD-03, PF-01, PR-07, BLD-03, DS-02,
+  GT-01, EN-02, RL-01, NT-01. None claimed by this audit (§27).
+- **NOT_RUN (1):** BLD-02 (no macOS here; macOS CI must run).
+- **FAIL:** none remaining after the fixes below.
+
+Appendix B criteria (7, outside §28/§46): ICON-01 PASS (auto;
+owner visual approval still PENDING_HUMAN), BIN-01 PASS,
+EX-01 PASS (auto; Android SAF/iOS picker PENDING_HUMAN),
+WG-01 PASS data path (launcher rendering PENDING_HUMAN),
+TF-01 PASS, SR-08 PASS, UI-03 PASS.
+
+Locally-fixable FAILs found and fixed test-first:
+
+1. **RD-05 evidence gap:** criterion names Arabic AND English
+   interfaces; only Arabic was exercised. Added
+   `test/widget/phase11_acceptance_test.dart` English LTR drag
+   page 1 → page 2 — passes, no code change needed.
+2. **UI-02 evidence gap:** criterion says ALL controls; guideline
+   checks covered a few screens. Same file now runs
+   androidTapTargetGuideline + labeledTapTargetGuideline on all
+   15 routes in Arabic RTL and English LTR — passes, no code
+   change needed.
+3. **Report gaps:** no Phase 8 / Improvement Cycle 2 section,
+   stale header, and empty evidence cells for BLD-03/GT-01/
+   EN-02. Fixed above/in this section; `HUMAN_TASKS.md` updated
+   for the pushed snapshot + queued CI without claiming GT-01.
+
+Evidence run (23 Dec 2026, toolchains in `~/toolchains`):
+`tool/verify.sh` (all phases) PASS — cargo fmt/clippy clean,
+cargo test 13; dart format clean, `flutter analyze` no issues,
+`flutter test` 207 (204 + 3 new Phase 11); python content 19 +
+adhkar 10 + security tamper 6 + icons/binaries 14 + tafsir 5 +
+upload rehearsal 4; security/privacy audit PASS (35 checks);
+licence inventory current; English audit PASS; binary mirrors
+in sync; upload rehearsal PASS (40 PNG restored byte-identical);
+content integrity BLOCKED honestly (CT-02, no seed). BLD-01
+BLOCKED/NOT_RUN (SDK 37), BLD-02 NOT_RUN (no macOS), as before.
+Launch verdict unchanged: NOT ready for public release.
+Summary: `docs/phase11/ملخص-مراجعة-القبول.md`.

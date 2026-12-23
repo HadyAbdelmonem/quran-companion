@@ -1,13 +1,14 @@
-# Quran Companion CI — Phase 10 version (23 Dec 2026).
-# Prepared for the owner to add as .github/workflows/ci.yml
-# (agent cannot push workflow files, spec §41). NOT YET RUN
-# anywhere; first run is the owner's, after the first approved
-# push (docs/release/first-push-guide-ar.md).
+# Quran Companion CI — fixed after run #1 (23 Dec 2026).
+# Owner replaces .github/workflows/ci.yml with this file
+# (agent cannot push workflow files, spec §41).
+# Run #1 linux failed: sdkmanager path assumed + package
+# 'platforms;android-37' does not exist. API 37 ships with a
+# minor version: the package is 'platforms;android-37.0'.
+# android-actions/setup-android installs cmdline-tools,
+# accepts licences and puts sdkmanager on PATH.
 # Pins: Flutter 3.50.4, Rust 1.100.1, JDK 17 (§42).
 # compileSdk 37 (flutter_local_notifications 23.2.0 requirement)
-# needs Android SDK platform 37 — installed explicitly below;
-# if the sdkmanager package name differs when first run, fix
-# that one line from the error log (do not lower compileSdk).
+# needs SDK package platforms;android-37.0 (not android-37).
 # No secrets are used; no licence-restricted dataset is fetched
 # (§42.2). Builds are debug/CI-signed verification builds only
 # (BLD-01/BLD-02); production signing is a HUMAN gate (BLD-03).
@@ -45,11 +46,10 @@ jobs:
             ~/.gradle/caches
           key: linux-${{ hashFiles('pubspec.lock', 'rust/Cargo.lock') }}
           restore-keys: linux-
-      - name: Install Android SDK platform 37 (compileSdk 37)
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "platforms;android-37" "build-tools;37.0.0" || \
-          yes | sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Set up Android SDK (platform 37.0, compileSdk 37)
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
       - name: Restore binary files from text mirrors (snapshot is UTF-8 only)
         run: python3 tool/restore_binaries.py
       - run: flutter pub get

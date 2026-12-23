@@ -5,13 +5,13 @@ Regenerate after any file change and re-run the rehearsal.
 
 ## Exact totals
 
-- Tracked + unignored untracked files selected: 365
-- Snapshot files that will upload (UTF-8 text): 325
-- Snapshot total bytes: 3027975 (2.888 MiB of 16 MiB limit)
+- Tracked + unignored untracked files selected: 371
+- Snapshot files that will upload (UTF-8 text): 331
+- Snapshot total bytes: 3071739 (2.929 MiB of 16 MiB limit)
 - Binary files NOT in the snapshot (PNG icons): 40
 - Binary bytes reconstructed from mirrors: 107936
 - Base64 mirrors + MANIFEST + restore tool: inside snapshot (see list below)
-- Bounds: 325 <= 2000 files, 3027975 <= 16777216 bytes — PASS
+- Bounds: 331 <= 2000 files, 3071739 <= 16777216 bytes — PASS
 
 Nothing is omitted: every selected file is either in the
 snapshot list below, or in the binary list below with its
@@ -73,15 +73,15 @@ Ignored files (build output, toolchains, secrets by
 | `.gitignore` | 917 |
 | `.metadata` | 1114 |
 | `AGENTS.md` | 4678 |
-| `CHANGELOG.md` | 28213 |
-| `HUMAN_TASKS.md` | 6193 |
+| `CHANGELOG.md` | 29882 |
+| `HUMAN_TASKS.md` | 6704 |
 | `LICENSES.md` | 21741 |
 | `MASTER_SPECIFICATION.md` | 104836 |
-| `PROJECT_STATUS.md` | 21581 |
+| `PROJECT_STATUS.md` | 22300 |
 | `Quran_Companion_v4.1.md` | 99551 |
 | `Quran_Companion_v4.md` | 93390 |
-| `README.md` | 5777 |
-| `TASKS.md` | 14729 |
+| `README.md` | 6418 |
+| `TASKS.md` | 16183 |
 | `analysis_options.yaml` | 1518 |
 | `android/.gitignore` | 253 |
 | `android/app/build.gradle.kts` | 2031 |
@@ -171,7 +171,8 @@ Ignored files (build output, toolchains, secrets by
 | `docs/owner/02-خطابات-الإذن.md` | 7420 |
 | `docs/owner/03-تجربة-الموبايل-والتسميع.md` | 11387 |
 | `docs/owner/04-أول-رفع-و-CI.md` | 7285 |
-| `docs/owner/README.md` | 1909 |
+| `docs/owner/05-تحميل-وتثبيت-الموبايل.md` | 11414 |
+| `docs/owner/README.md` | 2231 |
 | `docs/phase0/AUDIO_SOURCE.md` | 23892 |
 | `docs/phase0/CONTENT_SOURCE.md` | 31700 |
 | `docs/phase0/RISK_REGISTER.md` | 5571 |
@@ -181,8 +182,12 @@ Ignored files (build output, toolchains, secrets by
 | `docs/phase1/ملخص-المرحلة-1.md` | 2974 |
 | `docs/phase10/RELEASE_CANDIDATE.md` | 9414 |
 | `docs/phase10/STORE_ASSETS.md` | 3221 |
-| `docs/phase10/UPLOAD_INVENTORY.md` | 28757 |
+| `docs/phase10/UPLOAD_INVENTORY.md` | 29117 |
 | `docs/phase10/ملخص-المرحلة-10.md` | 6195 |
+| `docs/phase11/الملخص-النهائي.md` | 3468 |
+| `docs/phase11/سجل-الاختبارات.md` | 5222 |
+| `docs/phase11/ملخص-المرحلة-11.md` | 4896 |
+| `docs/phase11/ملخص-مراجعة-القبول.md` | 4667 |
 | `docs/phase2/T-REVIEW-STATUS.md` | 9674 |
 | `docs/phase2/ملخص-المرحلة-2.md` | 5865 |
 | `docs/phase3/ملخص-المرحلة-3.md` | 2995 |
@@ -205,7 +210,7 @@ Ignored files (build output, toolchains, secrets by
 | `docs/security/network_allowlist.json` | 1254 |
 | `docs/security/permissions_allowlist.json` | 2439 |
 | `docs/setup-windows-ar.md` | 8388 |
-| `docs/testing/VERIFICATION_REPORT.md` | 41594 |
+| `docs/testing/VERIFICATION_REPORT.md` | 45312 |
 | `docs/شرح-إضافات-v4.md` | 7067 |
 | `ios/.gitignore` | 569 |
 | `ios/Flutter/AppFrameworkInfo.plist` | 720 |
@@ -372,6 +377,7 @@ Ignored files (build output, toolchains, secrets by
 | `test/widget/app_shell_test.dart` | 6527 |
 | `test/widget/cycle1_widget_test.dart` | 5834 |
 | `test/widget/cycle2_widget_test.dart` | 8706 |
+| `test/widget/phase11_acceptance_test.dart` | 4703 |
 | `test/widget/phase5_widget_test.dart` | 6204 |
 | `test/widget/phase6_widget_test.dart` | 10314 |
 | `test/widget/phase9_widget_test.dart` | 3554 |
