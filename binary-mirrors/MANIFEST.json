@@ -1,0 +1,247 @@
+{
+ "version": 1,
+ "algorithm": "sha256",
+ "note": "Base64 text mirrors of every binary file; restore byte-identically with tool/restore_binaries.py. Refresh with --update after changing a binary.",
+ "files": [
+  {
+   "path": "android/app/src/main/res/drawable-hdpi/splash_mark.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/drawable-hdpi/splash_mark.png.b64",
+   "size": 2216,
+   "sha256": "ff623de9d7d0ee39fb99716e0bd28ef80c18fb9fd222e7ff3b45ca9003c1f5be"
+  },
+  {
+   "path": "android/app/src/main/res/drawable-mdpi/splash_mark.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/drawable-mdpi/splash_mark.png.b64",
+   "size": 2164,
+   "sha256": "bc5e44f9ee835e7069eb5839ab817457218cbae1ac3cd30966b9e4d64b06729d"
+  },
+  {
+   "path": "android/app/src/main/res/drawable-xhdpi/splash_mark.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/drawable-xhdpi/splash_mark.png.b64",
+   "size": 3083,
+   "sha256": "48ab876c8647d6fe94c354330e67cd6f64ff5423c86bbe0817d6ccef27c7989b"
+  },
+  {
+   "path": "android/app/src/main/res/drawable-xxhdpi/splash_mark.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/drawable-xxhdpi/splash_mark.png.b64",
+   "size": 4899,
+   "sha256": "689744acec01cac92ed27eaed11b5a4d6739d4234b36f61b258e9f04067d94cc"
+  },
+  {
+   "path": "android/app/src/main/res/drawable-xxxhdpi/splash_mark.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/drawable-xxxhdpi/splash_mark.png.b64",
+   "size": 7114,
+   "sha256": "cde16f814a421df5a573acb0671b7c29b6f08a7c959475fc62c597fa61941667"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-hdpi/ic_launcher.png.b64",
+   "size": 1107,
+   "sha256": "d90bf4f31352c27e2bb889cb4ffe7fbe286749be327ca3467a72359b461c8d1f"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png.b64",
+   "size": 1520,
+   "sha256": "aae46c4c59a70eb9c8bf475509b9ddfadeec30d6e91b4a94b89b63a4d95aa621"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.png.b64",
+   "size": 1049,
+   "sha256": "c39437a34abccb75559eaaee0d840557c52f5974f49681156bf8527604ab92a0"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-mdpi/ic_launcher.png.b64",
+   "size": 1001,
+   "sha256": "7d95ef5329c8b898a33849aeae35b4b255c1b0fbf7eaa156bfba7a84c5f0075d"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png.b64",
+   "size": 1094,
+   "sha256": "299f54cd329e3922751dec2e83112b3719d7792dfc2c536201eb50a9f7efd6b0"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.png.b64",
+   "size": 797,
+   "sha256": "bf3240f0da979ff482879826e2fb36c4f72b60db031932216864db2e506fa56c"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png.b64",
+   "size": 1464,
+   "sha256": "07dd0b0ca48b88956994c7d4d34964eedf7211a4cbb61b650736e22afea1473d"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png.b64",
+   "size": 2113,
+   "sha256": "407a5c724c0f168059b43e97dfe7bc9f335145b7c9e748965a56d510a0ed2532"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png.b64",
+   "size": 1565,
+   "sha256": "721058ff76bd27ef3d2d371e64b9e55fa824c6930a5e809fd8f56a5495b05967"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png.b64",
+   "size": 1886,
+   "sha256": "f0758533771114bd944f3f9beba319642cc5db4bce01d565146f737e6ff1e594"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png.b64",
+   "size": 2165,
+   "sha256": "1cdbe372d4d2ed6a8f6391a8e0dcbe4704e803a65846b89f1c6d2230105bfbaa"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png.b64",
+   "size": 1868,
+   "sha256": "12f3dd1f7877b65adbff699e251a9a1465df577710ef8afef7a35cd9688b0f08"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png.b64",
+   "size": 2615,
+   "sha256": "eeb98e2e297ab727a30b8f8ce193c79d7d75925026fe642d0ada671812a7b4fb"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png.b64",
+   "size": 2985,
+   "sha256": "b1fb1979a66a9f40fa121bda18cb8d63ef2e1a155defb36fef52934974c8b201"
+  },
+  {
+   "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png",
+   "mirror": "binary-mirrors/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png.b64",
+   "size": 2686,
+   "sha256": "641c68451e458acf778b299c207f685d7932e14bfde04c65d4b96854e127f2b3"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png.b64",
+   "size": 12973,
+   "sha256": "6a42bc2ea71359c07303ccd9a505253899ce8b4f1e17922429a6c29b3c5db834"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png.b64",
+   "size": 454,
+   "sha256": "c00578ec686a21c5222bf68c6c50d041707d06cc0b22c47e07f6deaa9fec85ed"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png.b64",
+   "size": 795,
+   "sha256": "b9790dfe6ef8f4886315e520e04e04cd9bc808828b7c3124f0cfc6abd9eeeac5"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png.b64",
+   "size": 1243,
+   "sha256": "90d56c146932962ba973c9ab7aecb4329af6656c32087d56d8be88287b348cfb"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png.b64",
+   "size": 626,
+   "sha256": "09e610813420ed27b114087738718cee159051d97d71973e0a9081971543951d"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png.b64",
+   "size": 998,
+   "sha256": "e8b0d74da9f4eb01199e3b67731664d2a4d44d6d439b8421de480d4d03dd7369"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png.b64",
+   "size": 1292,
+   "sha256": "ccae825c24bec222adb793951ebee2ff2399a4bd63835cca2847520604474137"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png.b64",
+   "size": 795,
+   "sha256": "b9790dfe6ef8f4886315e520e04e04cd9bc808828b7c3124f0cfc6abd9eeeac5"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png.b64",
+   "size": 1077,
+   "sha256": "0841809cd5913dde87b57a9ebceacf03ce5a078c1405dcf1b41a1e7c3133015c"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png.b64",
+   "size": 1610,
+   "sha256": "56170b3b076056f3c1d41fc28e269af793c495f38cf8a51cdfc22b38bdeb99e6"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png.b64",
+   "size": 1610,
+   "sha256": "56170b3b076056f3c1d41fc28e269af793c495f38cf8a51cdfc22b38bdeb99e6"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png.b64",
+   "size": 2512,
+   "sha256": "ff8f3b8890ac3f91182eb496fb74a9f95e4f0337b179e358677afe9798c2b513"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png.b64",
+   "size": 1058,
+   "sha256": "9eb0745b8a2a638e175628fa680a86daf7b7f8e311a3d501e870121234c1a98a"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png.b64",
+   "size": 2137,
+   "sha256": "f66687488f090c46744a1043a803d9b5c5329a92ef20c6474c84f512e388fc03"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png.b64",
+   "size": 2272,
+   "sha256": "d895568303411b1212d2f643b63244439b1ad5d467320ddb189778a2cfede22c"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png.b64",
+   "size": 2578,
+   "sha256": "66fdd1aa04e9843a4d0970d9d2f6a09b2dcdb0e6f6bad4eb0ee496264aac16d4"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png.b64",
+   "size": 3864,
+   "sha256": "e9e50df86ba0326509c3a5292ec62173427f2aa59dd8d595eeebf2ffba867dfd"
+  },
+  {
+   "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+   "mirror": "binary-mirrors/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png.b64",
+   "size": 6433,
+   "sha256": "9061522bdcf07da6c9a8fc0b899f17f48e37bb6a00fafee0fae78e9c7a4b0705"
+  },
+  {
+   "path": "store-assets/icon-1024.png",
+   "mirror": "binary-mirrors/store-assets/icon-1024.png.b64",
+   "size": 12973,
+   "sha256": "6a42bc2ea71359c07303ccd9a505253899ce8b4f1e17922429a6c29b3c5db834"
+  },
+  {
+   "path": "store-assets/icon-512.png",
+   "mirror": "binary-mirrors/store-assets/icon-512.png.b64",
+   "size": 5245,
+   "sha256": "f7de5d2f9b6cb50812a135f21965607e250fac71cf5781a4f2d18e4cf156686b"
+  }
+ ]
+}

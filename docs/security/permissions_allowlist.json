@@ -1,0 +1,64 @@
+{
+  "$comment": "Spec PR-01: app permissions must match this allowlist. Phase 3 adds audio download/background-playback; Phase 4 adds microphone for recitation sessions only (PR-05). Additions require spec section + owner-visible justification.",
+  "android": [
+    {
+      "permission": "android.permission.INTERNET",
+      "phase": 3,
+      "spec": "§7.1/D-04: user-initiated audio downloads from everyayah.com only (PR-03)"
+    },
+    {
+      "permission": "android.permission.WAKE_LOCK",
+      "phase": 3,
+      "spec": "§7.2 background playback (audio_service requirement)"
+    },
+    {
+      "permission": "android.permission.FOREGROUND_SERVICE",
+      "phase": 3,
+      "spec": "§7.2 background audio playback (audio_service)"
+    },
+    {
+      "permission": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+      "phase": 3,
+      "spec": "§7.2 media playback foreground service type (Android 14+)"
+    },
+    {
+      "permission": "android.permission.RECORD_AUDIO",
+      "phase": 4,
+      "spec": "§8.5/PR-05: requested only when a recitation session starts; recordings never leave the device"
+    },
+    {
+      "permission": "android.permission.POST_NOTIFICATIONS",
+      "phase": 6,
+      "spec": "§45/AD-04: runtime permission requested only when the first reminder is created, never at app start"
+    },
+    {
+      "permission": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "phase": 6,
+      "spec": "§45/NT-01: reschedule opt-in reminders after reboot (flutter_local_notifications boot receiver)"
+    }
+  ],
+  "forbidden": [
+    "location (D-09: no Qibla/prayer times in v1)",
+    "contacts, calendar, photos, broad storage",
+    "advertising ID, analytics or ad SDK permissions (§15)",
+    "exact-alarm permissions (SCHEDULE_EXACT_ALARM/USE_EXACT_ALARM): reminders schedule inexactly by design (§45)"
+  ],
+  "ios": [
+    {
+      "permission": "UIBackgroundModes: audio",
+      "phase": 3,
+      "spec": "§7.2 background playback / lock-screen controls"
+    },
+    {
+      "permission": "NSMicrophoneUsageDescription",
+      "phase": 4,
+      "spec": "§8.5/PR-05: requested only when a recitation session starts; honest Arabic purpose string in Info.plist"
+    },
+    {
+      "permission": "UNUserNotificationCenter authorization",
+      "phase": 6,
+      "spec": "§45/AD-04: requested only when the first reminder is created; initialization requests nothing"
+    }
+  ],
+  "planned_future": []
+}

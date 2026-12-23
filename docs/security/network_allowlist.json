@@ -1,0 +1,21 @@
+{
+  "$comment": "Spec PR-03: network destinations must match this allowlist. everyayah.com: user-initiated audio downloads (D-04). tilawa.dev: user-initiated one-time recitation model download only (D-07), telemetry forced off, problem-report upload never wired (§8.5/§15). Core reading/search/bookmarks/progress/adhkar/local audio/self-check work offline (§14). Recordings are never uploaded. No analytics/ads/telemetry ever.",
+  "destinations": [
+    {
+      "host": "everyayah.com",
+      "phase": 3,
+      "purpose": "Download per-ayah recitation MP3s + MD5 manifest at explicit user request only (D-04/§44); never bundled or re-hosted; licence BLOCKED for public release, see docs/phase0/AUDIO_SOURCE.md"
+    },
+    {
+      "host": "tilawa.dev",
+      "phase": 4,
+      "purpose": "One-time pinned recitation model + reference download (tilawa-v3-lite-c16-l256-int8@1, SHA-256 verified) at explicit user request only (D-07/RC-06); SDK telemetry forced false; problem-report/sendReport never wired; inference on-device"
+    }
+  ],
+  "forbidden": [
+    "analytics, advertising, telemetry, crash-report upload (§15)",
+    "remote speech recognition or recording upload (§8.5)",
+    "any destination not listed here"
+  ],
+  "planned_future": []
+}

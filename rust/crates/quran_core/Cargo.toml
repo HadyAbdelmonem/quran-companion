@@ -1,0 +1,8 @@
+[package]
+name = "quran_core"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic core logic for Quran Companion: search normalization (spec §31) and revision scheduling (spec §32)."
+license = "LicenseRef-Proprietary"
+
+[dependencies]

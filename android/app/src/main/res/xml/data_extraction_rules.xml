@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spec §26.2: study data is backed up; recordings, recitation
+     sessions, downloaded audio and models are excluded. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- recitation.db lives in app_flutter/ (path_provider documents
+             dir = domain root), NOT in databases/; exclude both, with
+             SQLite side files (§26.2). -->
+        <exclude domain="root" path="app_flutter/recitation.db"/>
+        <exclude domain="root" path="app_flutter/recitation.db-wal"/>
+        <exclude domain="root" path="app_flutter/recitation.db-shm"/>
+        <exclude domain="root" path="app_flutter/recitation.db-journal"/>
+        <exclude domain="database" path="recitation.db"/>
+        <exclude domain="database" path="recitation.db-wal"/>
+        <exclude domain="database" path="recitation.db-shm"/>
+        <exclude domain="database" path="recitation.db-journal"/>
+        <exclude domain="file" path="recordings/"/>
+        <exclude domain="file" path="audio/"/>
+        <exclude domain="file" path="models/"/>
+        <exclude domain="external" path="recordings/"/>
+        <exclude domain="external" path="audio/"/>
+        <exclude domain="external" path="models/"/>
+    </cloud-backup>
+    <device-transfer>
+        <!-- recitation.db lives in app_flutter/ (path_provider documents
+             dir = domain root), NOT in databases/; exclude both, with
+             SQLite side files (§26.2). -->
+        <exclude domain="root" path="app_flutter/recitation.db"/>
+        <exclude domain="root" path="app_flutter/recitation.db-wal"/>
+        <exclude domain="root" path="app_flutter/recitation.db-shm"/>
+        <exclude domain="root" path="app_flutter/recitation.db-journal"/>
+        <exclude domain="database" path="recitation.db"/>
+        <exclude domain="database" path="recitation.db-wal"/>
+        <exclude domain="database" path="recitation.db-shm"/>
+        <exclude domain="database" path="recitation.db-journal"/>
+        <exclude domain="file" path="recordings/"/>
+        <exclude domain="file" path="audio/"/>
+        <exclude domain="file" path="models/"/>
+        <exclude domain="external" path="recordings/"/>
+        <exclude domain="external" path="audio/"/>
+        <exclude domain="external" path="models/"/>
+    </device-transfer>
+</data-extraction-rules>

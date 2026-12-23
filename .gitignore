@@ -1,0 +1,63 @@
+# Quran Companion — .gitignore
+# Repository is currently PUBLIC (spec §41): never commit secrets,
+# signing keys, recordings, or unredistributable datasets/assets.
+
+# --- Secrets & signing (never commit) ---
+*.keystore
+*.jks
+key.properties
+*.p12
+*.mobileprovision
+*.pem
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+
+# --- Source datasets & large assets (spec §42/§44) ---
+data/source/
+*.onnx
+*.gguf
+*.bin
+assets/audio/
+assets/models/
+
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+*.iml
+.idea/
+.vscode/
+*.log
+
+# --- Rust ---
+rust/target/
+target/
+**/*.rs.bk
+
+# --- Android ---
+android/local.properties
+android/.gradle/
+android/app/build/
+*.apk
+*.aab
+
+# --- iOS ---
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+*.ipa
+DerivedData/
+
+# --- Generated / OS ---
+.DS_Store
+Thumbs.db
+*.tmp
+coverage/
+
+__pycache__/
