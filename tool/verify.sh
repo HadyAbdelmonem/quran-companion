@@ -55,6 +55,11 @@ python3 -c "import json; json.load(open('docs/security/permissions_allowlist.jso
 if [ -z "$UP_TO" ] || [ "$UP_TO" -ge 7 ] 2>/dev/null; then
   run "security/privacy audit (PR-01/PR-03/PR-04/RL-02/LC-01)" python3 tool/security_audit.py
   run "security audit tamper tests" python3 tool/test_security_audit.py
+  # LC-01 classifies from local pub/cargo caches; fetch locked cargo
+  # deps first so a cold CI cache does not report false staleness.
+  if command -v cargo >/dev/null 2>&1; then
+    run "cargo fetch (locked, for LC-01)" cargo fetch --locked --manifest-path rust/Cargo.toml
+  fi
   run "licence inventory current (LC-01)" python3 tool/license_inventory.py --check
 fi
 

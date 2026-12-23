@@ -5,13 +5,13 @@ Regenerate after any file change and re-run the rehearsal.
 
 ## Exact totals
 
-- Tracked + unignored untracked files selected: 371
-- Snapshot files that will upload (UTF-8 text): 331
-- Snapshot total bytes: 3071739 (2.929 MiB of 16 MiB limit)
+- Tracked + unignored untracked files selected: 374
+- Snapshot files that will upload (UTF-8 text): 334
+- Snapshot total bytes: 3082506 (2.940 MiB of 16 MiB limit)
 - Binary files NOT in the snapshot (PNG icons): 40
 - Binary bytes reconstructed from mirrors: 107936
 - Base64 mirrors + MANIFEST + restore tool: inside snapshot (see list below)
-- Bounds: 331 <= 2000 files, 3071739 <= 16777216 bytes — PASS
+- Bounds: 334 <= 2000 files, 3082506 <= 16777216 bytes — PASS
 
 Nothing is omitted: every selected file is either in the
 snapshot list below, or in the binary list below with its
@@ -73,14 +73,14 @@ Ignored files (build output, toolchains, secrets by
 | `.gitignore` | 917 |
 | `.metadata` | 1114 |
 | `AGENTS.md` | 4678 |
-| `CHANGELOG.md` | 29882 |
-| `HUMAN_TASKS.md` | 6704 |
+| `CHANGELOG.md` | 31066 |
+| `HUMAN_TASKS.md` | 6752 |
 | `LICENSES.md` | 21741 |
 | `MASTER_SPECIFICATION.md` | 104836 |
-| `PROJECT_STATUS.md` | 22300 |
+| `PROJECT_STATUS.md` | 22742 |
 | `Quran_Companion_v4.1.md` | 99551 |
 | `Quran_Companion_v4.md` | 93390 |
-| `README.md` | 6418 |
+| `README.md` | 6466 |
 | `TASKS.md` | 16183 |
 | `analysis_options.yaml` | 1518 |
 | `android/.gitignore` | 253 |
@@ -104,7 +104,7 @@ Ignored files (build output, toolchains, secrets by
 | `android/app/src/main/res/xml/data_extraction_rules.xml` | 2347 |
 | `android/app/src/main/res/xml/home_widget_info.xml` | 520 |
 | `android/app/src/profile/AndroidManifest.xml` | 378 |
-| `android/build.gradle.kts` | 537 |
+| `android/build.gradle.kts` | 955 |
 | `android/gradle.properties` | 300 |
 | `android/gradle/wrapper/gradle-wrapper.properties` | 202 |
 | `android/settings.gradle.kts` | 771 |
@@ -151,7 +151,7 @@ Ignored files (build output, toolchains, secrets by
 | `binary-mirrors/store-assets/icon-1024.png.b64` | 17528 |
 | `binary-mirrors/store-assets/icon-512.png.b64` | 7089 |
 | `docs/ci/README-AR.md` | 1554 |
-| `docs/ci/ci.yml` | 3420 |
+| `docs/ci/ci.yml` | 3377 |
 | `docs/content-provenance/README.md` | 346 |
 | `docs/decisions/ADR-001-flutter-rust-bridge.md` | 609 |
 | `docs/decisions/ADR-002-state-routing-database.md` | 523 |
@@ -161,7 +161,7 @@ Ignored files (build output, toolchains, secrets by
 | `docs/decisions/ADR-006-recitation-engine.md` | 1031 |
 | `docs/decisions/ADR-007-offline-packaging.md` | 529 |
 | `docs/decisions/ADR-008-build-ci-locations.md` | 594 |
-| `docs/decisions/ADR-009-minimum-os.md` | 615 |
+| `docs/decisions/ADR-009-minimum-os.md` | 851 |
 | `docs/decisions/ADR-010-owner-gates.md` | 655 |
 | `docs/decisions/ADR-011-bundle-id.md` | 641 |
 | `docs/improvement/cycle-01-parity.md` | 5651 |
@@ -182,11 +182,14 @@ Ignored files (build output, toolchains, secrets by
 | `docs/phase1/ملخص-المرحلة-1.md` | 2974 |
 | `docs/phase10/RELEASE_CANDIDATE.md` | 9414 |
 | `docs/phase10/STORE_ASSETS.md` | 3221 |
-| `docs/phase10/UPLOAD_INVENTORY.md` | 29117 |
+| `docs/phase10/UPLOAD_INVENTORY.md` | 29274 |
 | `docs/phase10/ملخص-المرحلة-10.md` | 6195 |
 | `docs/phase11/الملخص-النهائي.md` | 3468 |
 | `docs/phase11/سجل-الاختبارات.md` | 5222 |
+| `docs/phase11/ملخص-إصلاح-CI.md` | 4314 |
+| `docs/phase11/ملخص-إصلاح-CI3.md` | 1687 |
 | `docs/phase11/ملخص-المرحلة-11.md` | 4896 |
+| `docs/phase11/ملخص-حد-iOS-15.4.md` | 1732 |
 | `docs/phase11/ملخص-مراجعة-القبول.md` | 4667 |
 | `docs/phase2/T-REVIEW-STATUS.md` | 9674 |
 | `docs/phase2/ملخص-المرحلة-2.md` | 5865 |
@@ -210,7 +213,7 @@ Ignored files (build output, toolchains, secrets by
 | `docs/security/network_allowlist.json` | 1254 |
 | `docs/security/permissions_allowlist.json` | 2439 |
 | `docs/setup-windows-ar.md` | 8388 |
-| `docs/testing/VERIFICATION_REPORT.md` | 45312 |
+| `docs/testing/VERIFICATION_REPORT.md` | 45363 |
 | `docs/شرح-إضافات-v4.md` | 7067 |
 | `ios/.gitignore` | 569 |
 | `ios/Flutter/AppFrameworkInfo.plist` | 720 |
@@ -349,7 +352,7 @@ Ignored files (build output, toolchains, secrets by
 | `rust_builder/cargokit/build_tool/pubspec.yaml` | 804 |
 | `rust_builder/cargokit/cmake/cargokit.cmake` | 5732 |
 | `rust_builder/cargokit/cmake/resolve_symlinks.ps1` | 925 |
-| `rust_builder/cargokit/gradle/plugin.gradle` | 6687 |
+| `rust_builder/cargokit/gradle/plugin.gradle` | 6857 |
 | `rust_builder/cargokit/run_build_tool.cmd` | 2441 |
 | `rust_builder/cargokit/run_build_tool.sh` | 2457 |
 | `rust_builder/ios/Classes/dummy_file.c` | 67 |
@@ -400,7 +403,7 @@ Ignored files (build output, toolchains, secrets by
 | `tool/test_tafsir_pipeline.py` | 2307 |
 | `tool/test_upload_rehearsal.py` | 2582 |
 | `tool/upload_rehearsal.py` | 12726 |
-| `tool/verify.sh` | 5401 |
+| `tool/verify.sh` | 5724 |
 
 This inventory (`docs/phase10/UPLOAD_INVENTORY.md`) is itself in the list
 above; its size and the totals include itself (fixed point).

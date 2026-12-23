@@ -19,6 +19,18 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Preventive: some dependencies require compileSdk >= 37, but
+// Flutter plugin subprojects default to flutter.compileSdkVersion
+// (36) even though :app is 37.
+// Force every Android subproject to compileSdk 37; min/target stay
+// as each module/spec defines them.
+subprojects {
+    afterEvaluate {
+        extensions.findByType<com.android.build.gradle.BaseExtension>()
+            ?.compileSdkVersion(37)
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
