@@ -5,13 +5,13 @@ Regenerate after any file change and re-run the rehearsal.
 
 ## Exact totals
 
-- Tracked + unignored untracked files selected: 374
-- Snapshot files that will upload (UTF-8 text): 334
-- Snapshot total bytes: 3082506 (2.940 MiB of 16 MiB limit)
+- Tracked + unignored untracked files selected: 375
+- Snapshot files that will upload (UTF-8 text): 335
+- Snapshot total bytes: 3084345 (2.941 MiB of 16 MiB limit)
 - Binary files NOT in the snapshot (PNG icons): 40
 - Binary bytes reconstructed from mirrors: 107936
 - Base64 mirrors + MANIFEST + restore tool: inside snapshot (see list below)
-- Bounds: 334 <= 2000 files, 3082506 <= 16777216 bytes — PASS
+- Bounds: 335 <= 2000 files, 3084345 <= 16777216 bytes — PASS
 
 Nothing is omitted: every selected file is either in the
 snapshot list below, or in the binary list below with its
@@ -73,7 +73,7 @@ Ignored files (build output, toolchains, secrets by
 | `.gitignore` | 917 |
 | `.metadata` | 1114 |
 | `AGENTS.md` | 4678 |
-| `CHANGELOG.md` | 31066 |
+| `CHANGELOG.md` | 31673 |
 | `HUMAN_TASKS.md` | 6752 |
 | `LICENSES.md` | 21741 |
 | `MASTER_SPECIFICATION.md` | 104836 |
@@ -84,7 +84,7 @@ Ignored files (build output, toolchains, secrets by
 | `TASKS.md` | 16183 |
 | `analysis_options.yaml` | 1518 |
 | `android/.gitignore` | 253 |
-| `android/app/build.gradle.kts` | 2031 |
+| `android/app/build.gradle.kts` | 2299 |
 | `android/app/src/debug/AndroidManifest.xml` | 378 |
 | `android/app/src/main/AndroidManifest.xml` | 5619 |
 | `android/app/src/main/kotlin/io/github/hadyabdelmonem/quran_companion/HomeWidgetProvider.kt` | 3935 |
@@ -104,7 +104,7 @@ Ignored files (build output, toolchains, secrets by
 | `android/app/src/main/res/xml/data_extraction_rules.xml` | 2347 |
 | `android/app/src/main/res/xml/home_widget_info.xml` | 520 |
 | `android/app/src/profile/AndroidManifest.xml` | 378 |
-| `android/build.gradle.kts` | 955 |
+| `android/build.gradle.kts` | 1309 |
 | `android/gradle.properties` | 300 |
 | `android/gradle/wrapper/gradle-wrapper.properties` | 202 |
 | `android/settings.gradle.kts` | 771 |
@@ -182,12 +182,13 @@ Ignored files (build output, toolchains, secrets by
 | `docs/phase1/ملخص-المرحلة-1.md` | 2974 |
 | `docs/phase10/RELEASE_CANDIDATE.md` | 9414 |
 | `docs/phase10/STORE_ASSETS.md` | 3221 |
-| `docs/phase10/UPLOAD_INVENTORY.md` | 29274 |
+| `docs/phase10/UPLOAD_INVENTORY.md` | 29327 |
 | `docs/phase10/ملخص-المرحلة-10.md` | 6195 |
 | `docs/phase11/الملخص-النهائي.md` | 3468 |
 | `docs/phase11/سجل-الاختبارات.md` | 5222 |
 | `docs/phase11/ملخص-إصلاح-CI.md` | 4314 |
 | `docs/phase11/ملخص-إصلاح-CI3.md` | 1687 |
+| `docs/phase11/ملخص-إصلاح-CI5.md` | 513 |
 | `docs/phase11/ملخص-المرحلة-11.md` | 4896 |
 | `docs/phase11/ملخص-حد-iOS-15.4.md` | 1732 |
 | `docs/phase11/ملخص-مراجعة-القبول.md` | 4667 |
@@ -227,7 +228,7 @@ Ignored files (build output, toolchains, secrets by
 | `ios/Runner.xcworkspace/contents.xcworkspacedata` | 152 |
 | `ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist` | 238 |
 | `ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings` | 226 |
-| `ios/Runner/AppDelegate.swift` | 2051 |
+| `ios/Runner/AppDelegate.swift` | 2095 |
 | `ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json` | 2519 |
 | `ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json` | 391 |
 | `ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md` | 336 |

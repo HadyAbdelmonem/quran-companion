@@ -123,3 +123,9 @@
 - CI #4 (23/12/2026): all code checks passed; Android build blocked by Maven Central HTTP 429, iOS cancelled (no macOS runner). Re-run triggered at owner request.
 
 - CI #5 fix: gradle.beforeProject compileSdk 37 forcing (afterEvaluate already-evaluated error); iOS registrar optional unwrap.
+
+- CI #6 (23/12/2026): Android build reached checkDebugAarMetadata and
+  failed because flutter_local_notifications requires core library
+  desugaring; enabled isCoreLibraryDesugaringEnabled with
+  desugar_jdk_libs 2.1.5 in android/app/build.gradle.kts. iOS job was
+  cancelled by GitHub runner acquisition again.
