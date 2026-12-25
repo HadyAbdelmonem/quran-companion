@@ -468,7 +468,10 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
           pageHeight,
           fontSize,
         );
-        final rowHeight = pageHeight / _pageLineCount;
+        // Every page divides its height between the lines it has: 15 on
+        // a full printed page, fewer on the opening pages, which the
+        // print spreads across the whole page.
+        final rowHeight = pageHeight / layout.rows.length;
         final style = TextStyle(
           fontFamily: 'KFGQPC Hafs Uthmanic Script',
           fontSize: layout.size,
@@ -589,7 +592,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     if (widest > pageWidth) {
       size = (size * pageWidth / widest).clamp(10.0, baseSize);
     }
-    final byHeight = pageHeight / (_pageLineCount * _lineHeightFactor);
+    final byHeight = pageHeight / (rows.length * _lineHeightFactor);
     if (size > byHeight) size = byHeight;
     return (rows: rows, size: size);
   }
@@ -610,7 +613,17 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         cursors[ref] = (cursors[ref] ?? 0) + segment.$3;
       }
     }
-    final rows = List<_PageRow>.filled(_pageLineCount, const _PageRow.empty());
+    // A printed page may carry fewer than 15 lines (the two opening
+    // pages). Keep only the lines the print actually has, so the page
+    // spreads them over its height instead of pinning them to the top.
+    final printedCount = printed.fold<int>(
+      0,
+      (m, l) => l.line > m ? l.line : m,
+    );
+    final rows = List<_PageRow>.filled(
+      printedCount == 0 ? _pageLineCount : printedCount,
+      const _PageRow.empty(),
+    );
     final textLines = <String>[];
     for (final printedLine in printed) {
       final index = printedLine.line - 1;
@@ -892,7 +905,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     }
     final banner = row.banner;
     if (banner != null) {
-      return _surahBanner(context, banner);
+      // A short printed page gives its lines tall rows; the surah band
+      // keeps its printed height at the top of its row.
+      return Align(
+        alignment: AlignmentDirectional.topCenter,
+        child: _surahBanner(context, banner),
+      );
     }
     final basmala = row.basmala;
     if (basmala != null) {
