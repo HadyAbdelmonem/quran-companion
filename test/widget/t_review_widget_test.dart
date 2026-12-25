@@ -13,7 +13,6 @@ import 'package:quran_companion/app/router.dart';
 import 'package:quran_companion/core/database/app_database.dart';
 import 'package:quran_companion/core/database/providers.dart';
 import 'package:quran_companion/core/database/recitation_database.dart';
-import 'package:quran_companion/features/adhkar/adhkar_screen.dart';
 import 'package:quran_companion/features/content/content_repository.dart';
 
 import '../fixtures/synthetic_content.dart';
@@ -146,18 +145,16 @@ void main() {
   testWidgets('[T-28/T-29/T-02] adhkar design categories + counter', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     await pumpApp(tester);
     appRouter.go('/more/adhkar');
     await tester.pumpAndSettle();
     expect(find.text('محتوى الأذكار بانتظار المصدر المرخّص'), findsWidgets);
-    // Six categories (after_fajr_maghrib added for the Quls count) no
-    // longer fit one viewport, and the list is lazy, so walk it. The
-    // shell's /more list is still mounted behind this route, so scroll
-    // this screen's own list rather than the last Scrollable in the tree.
-    final adhkarScroll = find.descendant(
-      of: find.byType(AdhkarScreen),
-      matching: find.byType(Scrollable),
-    );
+    // Six categories now (after_fajr_maghrib carries the Quls count),
+    // and the list is lazy: give this test a viewport tall enough that
+    // every card is built instead of scrolling the lazy list.
     for (final label in [
       'أذكار الصباح',
       'أذكار المساء',
@@ -166,15 +163,8 @@ void main() {
       'أذكار عامة',
       'أذكار النوم',
     ]) {
-      await tester.scrollUntilVisible(
-        find.text(label),
-        200,
-        scrollable: adhkarScroll.first,
-      );
       expect(find.text(label), findsWidgets, reason: label);
     }
-    await tester.drag(adhkarScroll.first, const Offset(0, 1500));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('أذكار الصباح'));
     await tester.pumpAndSettle();
     expect(find.textContaining('الذكر ١ من ١٥'), findsWidgets);
