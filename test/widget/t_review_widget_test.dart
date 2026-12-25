@@ -13,6 +13,7 @@ import 'package:quran_companion/app/router.dart';
 import 'package:quran_companion/core/database/app_database.dart';
 import 'package:quran_companion/core/database/providers.dart';
 import 'package:quran_companion/core/database/recitation_database.dart';
+import 'package:quran_companion/features/adhkar/adhkar_screen.dart';
 import 'package:quran_companion/features/content/content_repository.dart';
 
 import '../fixtures/synthetic_content.dart';
@@ -150,7 +151,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('محتوى الأذكار بانتظار المصدر المرخّص'), findsWidgets);
     // Six categories (after_fajr_maghrib added for the Quls count) no
-    // longer fit one viewport, and the list is lazy, so walk it.
+    // longer fit one viewport, and the list is lazy, so walk it. The
+    // shell's /more list is still mounted behind this route, so scroll
+    // this screen's own list rather than the last Scrollable in the tree.
+    final adhkarScroll = find.descendant(
+      of: find.byType(AdhkarScreen),
+      matching: find.byType(Scrollable),
+    );
     for (final label in [
       'أذكار الصباح',
       'أذكار المساء',
@@ -162,11 +169,11 @@ void main() {
       await tester.scrollUntilVisible(
         find.text(label),
         200,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: adhkarScroll.first,
       );
       expect(find.text(label), findsWidgets, reason: label);
     }
-    await tester.drag(find.byType(Scrollable).last, const Offset(0, 1500));
+    await tester.drag(adhkarScroll.first, const Offset(0, 1500));
     await tester.pumpAndSettle();
     await tester.tap(find.text('أذكار الصباح'));
     await tester.pumpAndSettle();
