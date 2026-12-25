@@ -13,6 +13,7 @@ Exit non-zero on any FAIL. This proves configuration matches the
 allowlists; it does NOT prove device behaviour (PR-07/RC-09 stay
 DEVICE/PENDING_HUMAN).
 """
+import binascii
 import json
 import re
 import subprocess
@@ -183,7 +184,21 @@ def main() -> int:
             bad_names.append(rel)
         p = ROOT / rel
         if p.is_file() and p.stat().st_size < 2_000_000:
-            if secret_re.search(p.read_text(errors="ignore")):
+            # Base64 mirrors are text encodings of binaries (BIN-01):
+            # scan the bytes they carry, not the encoding, so an
+            # ordinary base64 run cannot look like a key. Nothing else
+            # in a mirror ever ships; its payload does.
+            if rel.startswith("binary-mirrors/") and rel.endswith(".b64"):
+                try:
+                    payload = binascii.a2b_base64(
+                        "".join(p.read_text(errors="ignore").split())
+                    )
+                except (binascii.Error, ValueError):
+                    payload = p.read_bytes()
+                body = payload.decode("utf-8", "ignore")
+            else:
+                body = p.read_text(errors="ignore")
+            if secret_re.search(body):
                 bad_files.append(rel)
     check("no signing-key/secret files tracked", not bad_names,
           f"{bad_names}")

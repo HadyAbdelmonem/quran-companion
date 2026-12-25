@@ -12,8 +12,9 @@ developer dataset field names; a newer official version must be
 re-checked field by field before use):
 
 * ayah rows in CSV or JSON with fields:
-  ``id``, ``jozz`` (juz 1-30), ``sora``/``sora_no`` (1-114),
-  ``sora_name_ar``, ``sora_name_en``, ``page`` (1-604),
+  ``id``, ``jozz`` (juz 1-30), ``sora``/``sora_no``/``sura_no`` (1-114),
+  ``sora_name_ar``/``sura_name_ar``, ``sora_name_en``/``sura_name_en``,
+  ``page`` (1-604),
   ``line_start``/``line_end`` (1-15), ``aya_no``,
   ``aya_text`` (display text; D-02 calls it ``aya_text_unicode`` —
   either name is accepted and the mapping is recorded, never renamed
@@ -157,8 +158,10 @@ def parse_rows(raw_rows: list[dict]) -> tuple[list[AyahRow], str]:
     for required in ("aya_text_emlaey", "page", "aya_no"):
         if required not in keys:
             raise ContentError(f"required field {required!r} missing")
-    if not ({"sora", "sora_no", "surah"} & keys):
-        raise ContentError("surah field missing: expected 'sora'/'sora_no'")
+    if not ({"sora", "sora_no", "sura_no", "surah"} & keys):
+        raise ContentError(
+            "surah field missing: expected 'sora'/'sora_no'/'sura_no'"
+        )
     if not ({"jozz", "juz"} & keys):
         raise ContentError("juz field missing: expected 'jozz'")
 
@@ -179,7 +182,9 @@ def parse_rows(raw_rows: list[dict]) -> tuple[list[AyahRow], str]:
         rows.append(
             AyahRow(
                 id=_int(get("id", default=i), "id", i),
-                surah=_int(get("sora", "sora_no", "surah"), "sora", i),
+                surah=_int(
+                    get("sora", "sora_no", "sura_no", "surah"), "sora", i
+                ),
                 ayah=_int(get("aya_no", "ayah"), "aya_no", i),
                 canonical_text=str(canonical),
                 search_text=str(emlaey),
@@ -188,8 +193,12 @@ def parse_rows(raw_rows: list[dict]) -> tuple[list[AyahRow], str]:
                 page=_int(get("page"), "page", i),
                 line_start=_int(raw["line_start"], "line_start", i) if raw.get("line_start") not in (None, "") else None,
                 line_end=_int(raw["line_end"], "line_end", i) if raw.get("line_end") not in (None, "") else None,
-                surah_name_ar=str(get("sora_name_ar", default="") or ""),
-                surah_name_en=str(get("sora_name_en", default="") or ""),
+                surah_name_ar=str(
+                    get("sora_name_ar", "sura_name_ar", default="") or ""
+                ),
+                surah_name_en=str(
+                    get("sora_name_en", "sura_name_en", default="") or ""
+                ),
             )
         )
     return rows, display_field

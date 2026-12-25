@@ -84,7 +84,11 @@ class BookmarksScreen extends ConsumerWidget {
                             'آية محذوفة من المحتوى',
                             'Ayah removed from content',
                           ),
-                      style: const TextStyle(fontSize: 18, height: 1.7),
+                      style: const TextStyle(
+                        fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                        fontSize: 18,
+                        height: 1.7,
+                      ),
                     ),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

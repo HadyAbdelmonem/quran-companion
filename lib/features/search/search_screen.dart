@@ -166,7 +166,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 child: ListTile(
                   title: Text(
                     ayah.canonicalText,
-                    style: const TextStyle(fontSize: 20, height: 1.8),
+                    style: const TextStyle(
+                      fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                      fontSize: 20,
+                      height: 1.8,
+                    ),
                   ),
                   subtitle: Text(
                     context.isEnglish

@@ -214,7 +214,11 @@ class HomeScreen extends ConsumerWidget {
                         if (d.ayahOfDayText != null) ...[
                           Text(
                             d.ayahOfDayText!,
-                            style: const TextStyle(fontSize: 24, height: 1.9),
+                            style: const TextStyle(
+                              fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                              fontSize: 24,
+                              height: 1.9,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(

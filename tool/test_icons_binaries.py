@@ -120,7 +120,10 @@ class BinaryMirrorTest(unittest.TestCase):
         manifest = rb.load_manifest(ROOT)
         self.assertEqual({e["path"] for e in manifest["files"]},
                          set(rb.find_binary_files(ROOT)))
-        self.assertEqual(len(manifest["files"]), 40)
+        # 40 generated DS-01 icons + the King Fahd Complex Hafs font
+        # (assets/fonts/uthmanic_hafs_v20.ttf, D-02, added with the
+        # Phase 2 content seed).
+        self.assertEqual(len(manifest["files"]), 41)
 
     def test_check_passes_on_repo(self):
         with contextlib.redirect_stdout(io.StringIO()):

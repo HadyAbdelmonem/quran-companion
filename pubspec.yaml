@@ -48,3 +48,11 @@ flutter:
     # the owner-supplied official archive. Absent while CT-02 is BLOCKED;
     # the app then shows an honest empty state (no fake ayahs).
     - assets/content/
+  fonts:
+    # D-02: Qur'an text is displayed with the Hafs font issued for the same
+    # dataset version (King Fahd Complex, Uthmanic Hafs v2.0). Shipped
+    # byte-identical and unmodified; the embedded EULA allows free use,
+    # copying and distribution but forbids selling, modifying or subsetting.
+    - family: KFGQPC Hafs Uthmanic Script
+      fonts:
+        - asset: assets/fonts/uthmanic_hafs_v20.ttf

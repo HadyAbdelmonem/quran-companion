@@ -32,7 +32,8 @@ class RepoRehearsalTest(unittest.TestCase):
         self.assertEqual(ur.check_mirrors(ur.ROOT, snapshot, binaries), [])
         self.assertIn("binary-mirrors/MANIFEST.json", snapshot)
         self.assertIn("tool/restore_binaries.py", snapshot)
-        self.assertTrue(all(b.endswith(".png") for b in binaries))
+        # 40 generated icons plus the bundled Hafs font (D-02).
+        self.assertTrue(all(b.endswith((".png", ".ttf")) for b in binaries))
 
     def test_restore_proof_from_snapshot_alone(self):
         rels = ur.selected_files(ur.ROOT)

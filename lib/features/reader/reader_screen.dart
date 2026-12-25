@@ -407,7 +407,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
               child: Text(
                 header,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: fontSize, height: 1.9),
+                style: TextStyle(
+                  fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                  fontSize: fontSize,
+                  height: 1.9,
+                ),
               ),
             ),
           );
@@ -446,7 +450,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                   : null,
               child: Text(
                 ayah.canonicalText,
-                style: TextStyle(fontSize: fontSize, height: 1.9),
+                style: TextStyle(
+                  fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                  fontSize: fontSize,
+                  height: 1.9,
+                ),
               ),
             ),
           ),
@@ -625,7 +633,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
               const SizedBox(height: 8),
               Text(
                 ayah.canonicalText,
-                style: const TextStyle(fontSize: 26, height: 1.9),
+                style: const TextStyle(
+                  fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                  fontSize: 26,
+                  height: 1.9,
+                ),
               ),
               const SizedBox(height: 4),
               Text(

@@ -418,7 +418,11 @@ class _RecordingStage extends ConsumerWidget {
               padding: const EdgeInsets.all(20),
               child: Text(
                 ayahs.map((a) => a.canonicalText).join(' '),
-                style: const TextStyle(fontSize: 26, height: 1.9),
+                style: const TextStyle(
+                  fontFamily: 'KFGQPC Hafs Uthmanic Script',
+                  fontSize: 26,
+                  height: 1.9,
+                ),
               ),
             ),
           ),
