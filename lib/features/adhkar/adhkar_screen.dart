@@ -466,7 +466,18 @@ class _AdhkarCategoryScreenState extends ConsumerState<AdhkarCategoryScreen>
                     children: [
                       Text(
                         _itemText ?? context.s.adhkarPlaceholderItem,
-                        style: const TextStyle(fontSize: 20, height: 1.7),
+                        // A Qur'anic dhikr is Qur'an text: it is drawn with
+                        // the same Mushaf face and line spacing as the
+                        // reader (D-02), because its Uthmanic marks only
+                        // render correctly there. Other dhikr text stays on
+                        // the interface font.
+                        style: TextStyle(
+                          fontFamily: (item?.itemType ?? 'quranic') == 'quranic'
+                              ? 'KFGQPC Hafs Uthmanic Script'
+                              : null,
+                          fontSize: 22,
+                          height: 1.9,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       Text(

@@ -89,7 +89,6 @@ Future<void> _loadFonts() async {
   // exactly as on the phone.
   for (final path in _uiFontCandidates) {
     if (!File(path).existsSync()) continue;
-    if (Platform.environment['NO_UI_FONT'] == '1') break;
     final loader = FontLoader('sans-serif')..addFont(_fontBytes(path));
     // A Latin face in the same family, so digits and punctuation render
     // (the Arabic UI font alone has no Latin glyphs).
@@ -100,6 +99,18 @@ Future<void> _loadFonts() async {
       }
     }
     await loader.load();
+    // The app theme asks for this family; on a phone the platform resolves
+    // it to its own Arabic UI font, so register the same font under the
+    // theme's name too. Without it every glyph falls back to the test
+    // binding's block font and the screenshots prove nothing.
+    final themed = FontLoader('IBMPlexSansArabic')..addFont(_fontBytes(path));
+    for (final latin in _latinFontCandidates) {
+      if (File(latin).existsSync()) {
+        themed.addFont(_fontBytes(latin));
+        break;
+      }
+    }
+    await themed.load();
     break;
   }
   // Material icon font, so the screenshots show real icons.
@@ -393,6 +404,22 @@ void main() {
       }
       expect(failures, isEmpty);
     });
+  }
+
+  for (final page in const [1, 2, 15, 100, 262, 483, 604]) {
+    for (final size in const ['360x800', '390x844']) {
+      for (final theme in const ['light', 'dark']) {
+        testWidgets('printed page $page $size $theme', (tester) async {
+          await _pumpApp(
+            tester,
+            path: '/mushaf/reader?page=$page',
+            theme: theme,
+            size: _viewports[size]!,
+          );
+          await _shoot(tester, 'page_${page}__${size}__$theme');
+        });
+      }
+    }
   }
 
   testWidgets('screenshot dhikr card (360x800)', (tester) async {

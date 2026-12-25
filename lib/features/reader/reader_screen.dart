@@ -299,15 +299,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                 data: (d) {
                   final first = d.ayahsByPage[_page]?.firstOrNull;
                   if (first == null) return Text(context.s.navMushaf);
-                  final plateShowsName = first.ayahNumber == 1;
+                  // The printed page carries the surah banner inside the
+                  // page, so the bar only says where you are.
                   return Text(
                     context.isEnglish
-                        ? '${plateShowsName ? '' : '${d.surahNames[first.surahId] ?? ''} — '}'
-                              'Juz ${first.juzNumber}, page $_page of ${d.pageCount}'
-                        : '${plateShowsName ? '' : '${d.surahNames[first.surahId] ?? ''} — '}'
-                              'الجزء ${arabicDigits(first.juzNumber)}، '
+                        ? 'Juz ${first.juzNumber}, page $_page of ${d.pageCount}'
+                        : 'الجزء ${arabicDigits(first.juzNumber)}، '
                               'صفحة ${arabicDigits(_page)} من ${arabicDigits(d.pageCount)}',
-                    style: const TextStyle(fontSize: 16),
+                    style: const TextStyle(fontSize: 15),
                   );
                 },
               ),
@@ -446,6 +445,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   /// Height of the surah banner above the 15 printed lines.
   static const _bannerHeight = 24.0;
 
+  /// Height of the page footer (page and hizb pills).
+  static const _footerHeight = 22.0;
+
   Widget _pageView(
     BuildContext context,
     _ReaderData d,
@@ -457,7 +459,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     return LayoutBuilder(
       builder: (context, constraints) {
         final pageWidth = constraints.maxWidth - 16;
-        final pageHeight = constraints.maxHeight - 6;
+        final pageHeight = constraints.maxHeight - 6 - _footerHeight - 2;
         final layout = _layoutPage(
           d,
           page,
@@ -518,6 +520,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                         pageWidth,
                       ),
                     ),
+                  _pageFooter(context, d, page),
                 ],
               ),
             ),
@@ -758,6 +761,44 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       maxLines: 1,
     )..layout();
     return painter.width;
+  }
+
+  /// Page footer: page and hizb numbers in small pills, with the surah
+  /// name on the other side (as printed).
+  Widget _pageFooter(BuildContext context, _ReaderData d, int page) {
+    final ayahs = d.ayahsByPage[page] ?? const <Ayah>[];
+    final hizb = ayahs.isEmpty ? null : ayahs.first.hizbNumber;
+    return SizedBox(
+      height: _footerHeight,
+      child: Row(
+        children: [
+          _pill(
+            context,
+            context.isEnglish ? 'Page $page' : 'صفحة ${arabicDigits(page)}',
+          ),
+          const SizedBox(width: 6),
+          if (hizb != null)
+            _pill(
+              context,
+              context.isEnglish ? 'Hizb $hizb' : 'الحزب ${arabicDigits(hizb)}',
+            ),
+          const Spacer(),
+        ],
+      ),
+    );
+  }
+
+  Widget _pill(BuildContext context, String label) {
+    final p = context.palette;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: p.well,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: p.rule),
+      ),
+      child: Text(label, style: TextStyle(fontSize: 11, color: p.text2)),
+    );
   }
 
   /// Surah banner across the top of the page (the printed page carries
