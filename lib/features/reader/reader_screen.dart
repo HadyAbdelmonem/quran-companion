@@ -300,13 +300,21 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                   final first = d.ayahsByPage[_page]?.firstOrNull;
                   if (first == null) return Text(context.s.navMushaf);
                   // The printed page carries the surah banner inside the
-                  // page, so the bar only says where you are.
-                  return Text(
-                    context.isEnglish
-                        ? 'Juz ${first.juzNumber}, page $_page of ${d.pageCount}'
-                        : 'الجزء ${arabicDigits(first.juzNumber)}، '
-                              'صفحة ${arabicDigits(_page)} من ${arabicDigits(d.pageCount)}',
-                    style: const TextStyle(fontSize: 15),
+                  // page, so the bar only says where you are. The page
+                  // number is already on the footer pill and the pager;
+                  // repeating it here pushed the title under the action
+                  // icons on a 390dp phone.
+                  return FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      context.isEnglish
+                          ? 'Juz ${first.juzNumber}'
+                          : 'الجزء ${arabicDigits(first.juzNumber)}',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(fontSize: 15),
+                    ),
                   );
                 },
               ),

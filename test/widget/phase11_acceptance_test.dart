@@ -106,11 +106,14 @@ void main() {
       Directionality.of(tester.element(find.byType(Scaffold).first)),
       TextDirection.ltr,
     );
-    expect(find.textContaining('page 1 of'), findsWidgets);
+    // The current page is shown on the page's footer pill. It used to be
+    // repeated in the app bar title, where it could not fit beside the
+    // five reader actions and drew under them on a 390dp phone.
+    expect(find.text('Page 1'), findsWidgets);
     await tester.drag(find.byType(PageView), const Offset(560, 0));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.textContaining('page 2 of'), findsWidgets);
+    expect(find.text('Page 2'), findsWidgets);
   });
 
   for (final english in [false, true]) {
