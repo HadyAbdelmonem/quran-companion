@@ -149,15 +149,25 @@ void main() {
     appRouter.go('/more/adhkar');
     await tester.pumpAndSettle();
     expect(find.text('محتوى الأذكار بانتظار المصدر المرخّص'), findsWidgets);
+    // Six categories (after_fajr_maghrib added for the Quls count) no
+    // longer fit one viewport, and the list is lazy, so walk it.
     for (final label in [
       'أذكار الصباح',
       'أذكار المساء',
       'أذكار بعد الصلاة',
+      'بعد الفجر والمغرب',
       'أذكار عامة',
       'أذكار النوم',
     ]) {
+      await tester.scrollUntilVisible(
+        find.text(label),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
       expect(find.text(label), findsWidgets, reason: label);
     }
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, 1500));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('أذكار الصباح'));
     await tester.pumpAndSettle();
     expect(find.textContaining('الذكر ١ من ١٥'), findsWidgets);
