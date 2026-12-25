@@ -45,7 +45,14 @@ import sys
 from pathlib import Path
 
 FORMAT = "quran-companion-adhkar-seed/1"
-CATEGORIES = {"morning", "evening", "after_prayer", "general", "sleep"}
+CATEGORIES = {
+    "morning",
+    "evening",
+    "after_prayer",
+    "after_fajr_maghrib",
+    "general",
+    "sleep",
+}
 FORBIDDEN_TEXT_FIELDS = {"arabic_text", "text", "translation", "dhikr", "hadith"}
 ENTRY_FIELDS = {
     "surah_id",

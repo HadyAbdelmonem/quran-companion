@@ -109,6 +109,16 @@ class AdhkarSeedPipelineTest(unittest.TestCase):
             asp.validate_seed(doc)
 
 
+    def test_after_fajr_maghrib_category_accepted(self):
+        # Owner decision 25 Dec 2026: the three Quls are three times
+        # after Fajr and Maghrib, once after the other prayers. The
+        # count is carried by a dedicated category because the seed
+        # has no per-item label field.
+        doc = synthetic_seed()
+        doc["entries"][0]["category"] = "after_fajr_maghrib"
+        seed = asp.validate_seed(doc)
+        self.assertEqual(seed["entries"][0]["category"], "after_fajr_maghrib")
+
     def test_cycle2_duplicates_and_huge_refused(self):
         doc = synthetic_seed()
         doc["entries"].append(dict(doc["entries"][0]))

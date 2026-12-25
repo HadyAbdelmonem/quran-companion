@@ -25,10 +25,21 @@ class AdhkarCategory {
 }
 
 /// T-28 categories (النوم included as the review suggested).
+///
+/// `after_fajr_maghrib` exists only because the count differs: the
+/// three Quls are recited three times after Fajr and Maghrib and
+/// once after the other prayers (owner decision, 25 Dec 2026). The
+/// seed format has no per-item label field, so the split is a
+/// category — no other screen or behaviour depends on it.
 const adhkarCategories = <AdhkarCategory>[
   AdhkarCategory('morning', 'أذكار الصباح', 'Morning adhkar'),
   AdhkarCategory('evening', 'أذكار المساء', 'Evening adhkar'),
   AdhkarCategory('after_prayer', 'أذكار بعد الصلاة', 'After-prayer adhkar'),
+  AdhkarCategory(
+    'after_fajr_maghrib',
+    'بعد الفجر والمغرب',
+    'After Fajr and Maghrib',
+  ),
   AdhkarCategory('general', 'أذكار عامة', 'General adhkar'),
   AdhkarCategory('sleep', 'أذكار النوم', 'Sleep adhkar'),
 ];

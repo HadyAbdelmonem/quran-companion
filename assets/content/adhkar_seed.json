@@ -1,0 +1,209 @@
+{
+  "format": "quran-companion-adhkar-seed/1",
+  "version": "1",
+  "source": "حصن المسلم من أذكار الكتاب والسنة — سعيد بن علي بن وهف القحطاني (١٣٢ بابًا، ٢٦٧ ذكرًا). النسخة الرقمية المرجعية: المكتبة الشاملة، كتاب ٣١٣٠٧ (shamela.ws/book/31307)، وُصل إليها ٢٥ ديسمبر ٢٠٢٦، ومقابَلة ذكرًا بذكر على نسخة Sunnah.com (sunnah.com/hisn) بنفس ترقيم الأبواب والأذكار. البذرة مراجع فقط: باب + رقم الذكر + عدد التكرار + السورة/الآية.",
+  "licence": "مراجع فقط (D-16): لا يُشحن أي نص من الكتاب؛ النص المعروض يُقرأ من جدول الآيات المرخّص داخل التطبيق. حقوق حصن المسلم للمؤلف/الناشر، ولم يُمنح إذن مكتوب بعد (LICENSES.md، D-05) — لا تُشحن البذرة قبل الإذن الكتابي والمراجعة الشرعية (AD-03).",
+  "reviewed_by": "PENDING_HUMAN (AD-03): لم يراجعها معلم مؤهل بعد، ولا يجوز اعتمادها محتوىً منشورًا قبل ذلك. التحقق الحالي آلي فقط: مقابلة نسختين رقميتين في الباب ورقم الذكر وعدد التكرار والآية.",
+  "entries": [
+    {
+      "surah_id": 2,
+      "start_ayah": 255,
+      "end_ayah": 255,
+      "repeat_count": 1,
+      "category": "after_prayer",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٦، ص٥٠: آية الكرسي البقرة (٢:٢٥٥) عقب كل صلاة"
+    },
+    {
+      "surah_id": 112,
+      "start_ayah": 1,
+      "end_ayah": 4,
+      "repeat_count": 1,
+      "category": "after_prayer",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٥، ص٤٩: الإخلاص (١١٢:١-٤) ضمن المعوذات بعد باقي الصلوات"
+    },
+    {
+      "surah_id": 113,
+      "start_ayah": 1,
+      "end_ayah": 5,
+      "repeat_count": 1,
+      "category": "after_prayer",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٥، ص٤٩: الفلق (١١٣:١-٥) ضمن المعوذات بعد باقي الصلوات"
+    },
+    {
+      "surah_id": 114,
+      "start_ayah": 1,
+      "end_ayah": 6,
+      "repeat_count": 1,
+      "category": "after_prayer",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٥، ص٤٩: الناس (١١٤:١-٦) ضمن المعوذات بعد باقي الصلوات"
+    },
+    {
+      "surah_id": 112,
+      "start_ayah": 1,
+      "end_ayah": 4,
+      "repeat_count": 3,
+      "category": "after_fajr_maghrib",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٥، ص٤٩: الإخلاص (١١٢:١-٤) ضمن المعوذات بعد الفجر والمغرب ثلاث مرات"
+    },
+    {
+      "surah_id": 113,
+      "start_ayah": 1,
+      "end_ayah": 5,
+      "repeat_count": 3,
+      "category": "after_fajr_maghrib",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٥، ص٤٩: الفلق (١١٣:١-٥) ضمن المعوذات بعد الفجر والمغرب ثلاث مرات"
+    },
+    {
+      "surah_id": 114,
+      "start_ayah": 1,
+      "end_ayah": 6,
+      "repeat_count": 3,
+      "category": "after_fajr_maghrib",
+      "source_reference": "حصن المسلم، باب ٢٥ (الأذكار بعد السلام من الصلاة)، الذكر ٥، ص٤٩: الناس (١١٤:١-٦) ضمن المعوذات بعد الفجر والمغرب ثلاث مرات"
+    },
+    {
+      "surah_id": 2,
+      "start_ayah": 255,
+      "end_ayah": 255,
+      "repeat_count": 1,
+      "category": "morning",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ١، ص٥٤: آية الكرسي البقرة (٢:٢٥٥)، وقت الصباح"
+    },
+    {
+      "surah_id": 112,
+      "start_ayah": 1,
+      "end_ayah": 4,
+      "repeat_count": 3,
+      "category": "morning",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ٢، ص٥٥: الإخلاص (١١٢:١-٤) ضمن المعوذات ثلاث مرات — وقت الصباح"
+    },
+    {
+      "surah_id": 113,
+      "start_ayah": 1,
+      "end_ayah": 5,
+      "repeat_count": 3,
+      "category": "morning",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ٢، ص٥٥: الفلق (١١٣:١-٥) ضمن المعوذات ثلاث مرات — وقت الصباح"
+    },
+    {
+      "surah_id": 114,
+      "start_ayah": 1,
+      "end_ayah": 6,
+      "repeat_count": 3,
+      "category": "morning",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ٢، ص٥٥: الناس (١١٤:١-٦) ضمن المعوذات ثلاث مرات — وقت الصباح"
+    },
+    {
+      "surah_id": 2,
+      "start_ayah": 255,
+      "end_ayah": 255,
+      "repeat_count": 1,
+      "category": "evening",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ١، ص٥٤: آية الكرسي البقرة (٢:٢٥٥)، وقت المساء"
+    },
+    {
+      "surah_id": 112,
+      "start_ayah": 1,
+      "end_ayah": 4,
+      "repeat_count": 3,
+      "category": "evening",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ٢، ص٥٥: الإخلاص (١١٢:١-٤) ضمن المعوذات ثلاث مرات — وقت المساء"
+    },
+    {
+      "surah_id": 113,
+      "start_ayah": 1,
+      "end_ayah": 5,
+      "repeat_count": 3,
+      "category": "evening",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ٢، ص٥٥: الفلق (١١٣:١-٥) ضمن المعوذات ثلاث مرات — وقت المساء"
+    },
+    {
+      "surah_id": 114,
+      "start_ayah": 1,
+      "end_ayah": 6,
+      "repeat_count": 3,
+      "category": "evening",
+      "source_reference": "حصن المسلم، باب ٢٧ (أذكار الصباح والمساء)، الذكر ٢، ص٥٥: الناس (١١٤:١-٦) ضمن المعوذات ثلاث مرات — وقت المساء"
+    },
+    {
+      "surah_id": 112,
+      "start_ayah": 1,
+      "end_ayah": 4,
+      "repeat_count": 3,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ١، ص٦٨: الإخلاص (١١٢:١-٤) ضمن المعوذات مع النفث والمسح، يُفعل ذلك ثلاث مرات"
+    },
+    {
+      "surah_id": 113,
+      "start_ayah": 1,
+      "end_ayah": 5,
+      "repeat_count": 3,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ١، ص٦٨: الفلق (١١٣:١-٥) ضمن المعوذات مع النفث والمسح، يُفعل ذلك ثلاث مرات"
+    },
+    {
+      "surah_id": 114,
+      "start_ayah": 1,
+      "end_ayah": 6,
+      "repeat_count": 3,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ١، ص٦٨: الناس (١١٤:١-٦) ضمن المعوذات مع النفث والمسح، يُفعل ذلك ثلاث مرات"
+    },
+    {
+      "surah_id": 2,
+      "start_ayah": 255,
+      "end_ayah": 255,
+      "repeat_count": 1,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ٢، ص٧٠: آية الكرسي البقرة (٢:٢٥٥) عند أوى إلى فراشه"
+    },
+    {
+      "surah_id": 2,
+      "start_ayah": 285,
+      "end_ayah": 286,
+      "repeat_count": 1,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ٣، ص٧١: آخر آيتي البقرة (٢:٢٨٥-٢٨٦)"
+    },
+    {
+      "surah_id": 32,
+      "start_ayah": 1,
+      "end_ayah": 30,
+      "repeat_count": 1,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ١٢، ص٧٦: قراءة سورة السجدة كاملة (٣٢:١-٣٠)"
+    },
+    {
+      "surah_id": 67,
+      "start_ayah": 1,
+      "end_ayah": 30,
+      "repeat_count": 1,
+      "category": "sleep",
+      "source_reference": "حصن المسلم، باب ٢٨ (أذكار النوم)، الذكر ١٢، ص٧٦: قراءة سورة الملك كاملة (٦٧:١-٣٠)"
+    },
+    {
+      "surah_id": 3,
+      "start_ayah": 190,
+      "end_ayah": 200,
+      "repeat_count": 1,
+      "category": "general",
+      "source_reference": "حصن المسلم، باب ١ (أذكار الاستيقاظ من النوم)، الذكر ٤، ص١٣: الآيات من آخر سورة آل عمران (٣:١٩٠-٢٠٠)، يُقرأ عند الاستيقاظ"
+    },
+    {
+      "surah_id": 57,
+      "start_ayah": 3,
+      "end_ayah": 3,
+      "repeat_count": 1,
+      "category": "general",
+      "source_reference": "حصن المسلم، باب ٤٠ (دعاء من أصابه وسوسة في الإيمان)، الذكر ٤، ص٨٨: الحديد (٥٧:٣)، يُقرأ"
+    },
+    {
+      "surah_id": 2,
+      "start_ayah": 201,
+      "end_ayah": 201,
+      "repeat_count": 1,
+      "category": "general",
+      "source_reference": "حصن المسلم، باب ١١٧ (الدعاء بين الركن اليماني والحجر الأسود)، الذكر ١، ص١٣٥: البقرة (٢:٢٠١)"
+    }
+  ]
+}

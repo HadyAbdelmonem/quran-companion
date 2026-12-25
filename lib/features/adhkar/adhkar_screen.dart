@@ -118,6 +118,7 @@ class AdhkarScreen extends ConsumerWidget {
                     'evening' => Icons.nightlight_outlined,
                     'sleep' => Icons.bedtime_outlined,
                     'after_prayer' => Icons.schedule_outlined,
+                    'after_fajr_maghrib' => Icons.wb_twilight_outlined,
                     _ => Icons.favorite_outline,
                   }, color: p.primary),
                   title: Text(
