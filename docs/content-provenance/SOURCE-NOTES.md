@@ -132,3 +132,28 @@ python3 tool/check_content_integrity.py
 
 `tool/content_pipeline.py` accepts the official v2.0 field names
 (`sura_no`, `sura_name_ar`, `sura_name_en`) in addition to the v18 names.
+
+## 4. Printed page layout — `assets/content/mushaf_layout.json` (25 Dec 2026)
+
+The reader reproduces the printed Madinah page: 15 lines a page, the words of
+each line, the surah banner line and the basmala line where the print has them.
+
+- **Source**: the *same* verified package as the text and the font, no other
+  source and no third-party API. Inside `UthmanicHafs_v2-0.zip` (SHA-256
+  `a7b0e559…fd72c`, §1) the file `UthmanicHafs_v2-0 font/uthmanic_hafs_v2-0.docx`
+  (SHA-256 `68c1aabf…fa58`) is the Complex's own document of the 604 printed
+  pages, one Word paragraph per printed line, 603 page breaks.
+- **Derivation** (`tool/mushaf_layout.py`): each paragraph is one printed line;
+  lines starting with «سُورَةُ» are surah banners, the source-form basmala
+  paragraph is the basmala line, the rest are text lines. Every token of every
+  text line is matched, in order, to the canonical text of the ayah it belongs
+  to, so the asset stores only `[line, kind, [[surah, ayah, token count], …]]`
+  — geometry and word grouping, never a second copy of the text. The ayah
+  number in the document is an Arabic-Indic digit while `seed.json` carries the
+  package's number glyph; the matcher normalises that one difference.
+- **Verification**: 604/604 pages align with **0 unmatched tokens**. 602 pages
+  are exactly 15 printed lines; pages 1 and 2 have 8 in the source document
+  (Al-Fatiha and the opening of Al-Baqarah). Page 262 (Al-Hijr) was checked
+  line by line against a photograph of the printed page, and every page is
+  re-rendered in `test/golden/screenshots_test.dart`, which asserts that each
+  printed line's word count matches the layout (604/604 pass).

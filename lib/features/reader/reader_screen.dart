@@ -9,8 +9,10 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:flutter/services.dart'
+    show Clipboard, ClipboardData, rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,6 +31,14 @@ import '../wird/wird_repository.dart';
 import 'basmala.dart';
 import 'share_ayah.dart';
 
+/// One printed line of a page: its line number (1..15) and the ayah
+/// segments on it, in reading order.
+typedef _PrintedLine = ({int line, int kind, List<(int, int, int)> segments});
+
+/// Kinds of printed line in the bundled layout.
+const _lineBanner = 1;
+const _lineBasmala = 2;
+
 class _ReaderData {
   const _ReaderData({
     required this.pageCount,
@@ -36,13 +46,66 @@ class _ReaderData {
     required this.surahNames,
     required this.basmalaHeaders,
     required this.ayahsPerPage,
+    required this.layoutByPage,
+    required this.ayahByRef,
   });
   final int pageCount;
   final Map<int, List<Ayah>> ayahsByPage;
   final Map<int, String> surahNames;
   final Map<int, String> basmalaHeaders;
   final Map<int, int> ayahsPerPage;
+
+  /// Printed Madinah page layout (assets/content/mushaf_layout.json):
+  /// page -> 15 lines, each line a list of (surah, ayah, tokenCount)
+  /// in reading order, taken from the Mushaf page data. Null when the
+  /// page has no layout row, in which case the reader flows the text.
+  final Map<int, List<_PrintedLine>>? layoutByPage;
+
+  /// Every ayah by (surah, number): a verse that runs over a page
+  /// break continues on the next page's first lines, so the layout
+  /// needs verses that are not in this page's own list.
+  final Map<(int, int), Ayah> ayahByRef;
 }
+
+/// Printed page layout for the 604 Madinah pages, bundled with the
+/// content (assets/content/mushaf_layout.json). Absent asset = the
+/// reader flows the page text instead of reproducing the print.
+Future<Map<int, List<_PrintedLine>>?> _loadLayout() async {
+  try {
+    final raw = await rootBundle.loadString(
+      'assets/content/mushaf_layout.json',
+    );
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    final pages = decoded['pages'] as Map<String, dynamic>;
+    return {
+      for (final entry in pages.entries)
+        int.parse(entry.key): [
+          for (final line in entry.value as List<dynamic>)
+            (
+              line: (line as List<dynamic>)[0] as int,
+              kind: line[1] as int,
+              segments: [
+                for (final segment in line[2] as List<dynamic>)
+                  (
+                    (segment as List<dynamic>)[0] as int,
+                    segment[1] as int,
+                    segment[2] as int,
+                  ),
+              ],
+            ),
+        ],
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Bundled printed page layout, overridable so tests can preload it
+/// (loading an asset inside a widget test never completes under the
+/// test binding's clock).
+final mushafLayoutProvider = FutureProvider<Map<int, List<_PrintedLine>>?>(
+  (ref) => _loadLayout(),
+);
 
 final _readerDataProvider = FutureProvider<_ReaderData>((ref) async {
   final repo = ref.read(contentRepositoryProvider);
@@ -58,6 +121,11 @@ final _readerDataProvider = FutureProvider<_ReaderData>((ref) async {
     if (h != null) headers[s.id] = h;
   }
   return _ReaderData(
+    ayahByRef: {for (final a in ayahs) (a.surahId, a.ayahNumber): a},
+    // Read the printed layout without blocking the page: until it is
+    // available the page flows its text, then it re-renders with the
+    // printed lines. Never let a slow asset hide the reader.
+    layoutByPage: ref.watch(mushafLayoutProvider).value,
     pageCount: await repo.pageCount(),
     ayahsByPage: byPage,
     surahNames: {for (final s in surahs) s.id: s.nameAr},
@@ -361,114 +429,447 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     );
   }
 
+  /// D-03/D-17 page geometry. The seed carries each ayah's printed
+  /// line span on a Madinah page (`line_start`..`line_end`, 15 lines a
+  /// page). The reader lays the page out as 15 printed lines instead of
+  /// stacking ayahs in a scrolling column: the text is flowed into
+  /// lines that fill the page width, the surah plate and basmala take
+  /// the free lines the dataset reserves above a surah's first ayah,
+  /// and one type size is fitted per page so every line fits without
+  /// clipping. The ayah text itself is never altered.
+  static const _pageLineCount = 15;
+
+  /// Printed Mushaf lines are tight; the Hafs face needs room for its
+  /// marks, so rows are spaced at this multiple of the type size.
+  static const _lineHeightFactor = 1.45;
+
+  /// Height of the surah banner above the 15 printed lines.
+  static const _bannerHeight = 24.0;
+
   Widget _pageView(
     BuildContext context,
     _ReaderData d,
     int page,
     double fontSize,
   ) {
-    final p = context.palette;
     final ayahs = d.ayahsByPage[page] ?? const <Ayah>[];
-    final children = <Widget>[];
-    int? lastSurah;
-    for (final ayah in ayahs) {
-      if (ayah.surahId != lastSurah && ayah.ayahNumber == 1) {
-        // Surah plate + basmala header (§26.1: none for 1 and 9,
-        // source form otherwise, no ayah number in the header).
-        children.add(
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.symmetric(vertical: 12),
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-            decoration: BoxDecoration(
-              color: p.well,
-              border: Border.all(color: p.gilt),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              d.surahNames[ayah.surahId] ?? '',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: p.primary,
+    if (ayahs.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final pageWidth = constraints.maxWidth - 16;
+        final pageHeight = constraints.maxHeight - 6;
+        final layout = _layoutPage(
+          d,
+          page,
+          ayahs,
+          pageWidth,
+          pageHeight,
+          fontSize,
+        );
+        final rowHeight = pageHeight / _pageLineCount;
+        final style = TextStyle(
+          fontFamily: 'KFGQPC Hafs Uthmanic Script',
+          fontSize: layout.size,
+          height: _lineHeightFactor,
+        );
+        // A printed Mushaf page is a fixed layout: scaling its type would
+        // break the 15 printed lines and push text out of the page. The
+        // reader has its own size control (font size sheet) instead.
+        return MediaQuery.withNoTextScaling(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapUp: (details) {
+              // The page is one touch target: a tap opens the ayah whose
+              // printed line was touched (15 printed lines cannot each be
+              // a 48dp target).
+              final row = details.localPosition.dy ~/ rowHeight;
+              if (row < 0 || row >= layout.rows.length) return;
+              // Empty printed lines (and the header lines) have no ayah:
+              // take the nearest line that does.
+              String? text;
+              for (var offset = 0; offset < layout.rows.length; offset++) {
+                for (final candidate in [row - offset, row + offset]) {
+                  if (candidate < 0 || candidate >= layout.rows.length) {
+                    continue;
+                  }
+                  text = layout.rows[candidate].text;
+                  if (text != null) break;
+                }
+                if (text != null) break;
+              }
+              final ayah = text == null ? null : _ayahForLine(d, page, text);
+              if (ayah != null) _ayahSheet(context, d, ayah);
+            },
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 3, 8, 3),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final row in layout.rows)
+                    SizedBox(
+                      height: rowHeight,
+                      child: _pageRow(
+                        context,
+                        d,
+                        row,
+                        style,
+                        rowHeight,
+                        page,
+                        pageWidth,
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
         );
+      },
+    );
+  }
+
+  /// Lays the page out. When the bundled printed layout covers the page,
+  /// every line is the printed Mushaf line (same words, same breaks) and
+  /// only the type size is fitted; otherwise the text is flowed. The
+  /// surah plate and basmala take their printed lines either way.
+  ({List<_PageRow> rows, double size}) _layoutPage(
+    _ReaderData d,
+    int page,
+    List<Ayah> ayahs,
+    double pageWidth,
+    double pageHeight,
+    double baseSize,
+  ) {
+    final printed = d.layoutByPage?[page];
+    final List<_PageRow> rows;
+    final List<String> textLines;
+    if (printed != null && printed.isNotEmpty) {
+      final built = _printedRows(d, page, printed);
+      rows = built.rows;
+      textLines = built.textLines;
+    } else {
+      // No printed layout for this page: flow the text into the grid.
+      final measurer = _WordMeasurer();
+      var size = baseSize;
+      var flowed = _flowLines(ayahs, pageWidth, size, measurer);
+      while (flowed.length > _pageLineCount && size > 12) {
+        size -= 0.5;
+        flowed = _flowLines(ayahs, pageWidth, size, measurer);
+      }
+      textLines = [for (final line in flowed) line.join(' ')];
+      // Without a printed layout the page still opens with the surah
+      // banner and the basmala when a surah starts on it.
+      final opening = ayahs.where((a) => a.ayahNumber == 1).firstOrNull;
+      rows = <_PageRow>[];
+      if (opening != null) {
+        rows.add(_PageRow.banner(d.surahNames[opening.surahId] ?? ''));
         final header = basmalaHeaderForDisplay(
-          ayah.surahId,
-          d.basmalaHeaders[ayah.surahId],
+          opening.surahId,
+          d.basmalaHeaders[opening.surahId],
         );
-        if (header != null) {
-          children.add(
+        rows.add(
+          header == null ? const _PageRow.empty() : _PageRow.basmala(header),
+        );
+      }
+      for (final line in textLines) {
+        if (rows.length >= _pageLineCount) break;
+        rows.add(_PageRow.text(line));
+      }
+      while (rows.length < _pageLineCount) {
+        rows.add(const _PageRow.empty());
+      }
+    }
+    // Fit one type size to the page: the widest printed line sets it,
+    // and 15 lines must fit the height.
+    final measurer = _WordMeasurer();
+    var size = baseSize;
+    final widest = _widestOf(textLines, size, measurer);
+    if (widest > pageWidth) {
+      size = (size * pageWidth / widest).clamp(10.0, baseSize);
+    }
+    final byHeight = pageHeight / (_pageLineCount * _lineHeightFactor);
+    if (size > byHeight) size = byHeight;
+    return (rows: rows, size: size);
+  }
+
+  /// Builds the page's rows straight from the bundled printed layout:
+  /// every printed line keeps its number, its kind and its words.
+  ({List<_PageRow> rows, List<String> textLines}) _printedRows(
+    _ReaderData d,
+    int page,
+    List<_PrintedLine> printed,
+  ) {
+    final tokens = <(int, int), List<String>>{};
+    final cursors = <(int, int), int>{};
+    // Verses that started on the previous page continue here.
+    for (final line in d.layoutByPage?[page - 1] ?? const <_PrintedLine>[]) {
+      for (final segment in line.segments) {
+        final ref = (segment.$1, segment.$2);
+        cursors[ref] = (cursors[ref] ?? 0) + segment.$3;
+      }
+    }
+    final rows = List<_PageRow>.filled(_pageLineCount, const _PageRow.empty());
+    final textLines = <String>[];
+    for (final printedLine in printed) {
+      final index = printedLine.line - 1;
+      if (index < 0 || index >= _pageLineCount) continue;
+      if (printedLine.kind == _lineBanner) {
+        final surah = _surahOfLine(d, page, printedLine);
+        rows[index] = _PageRow.banner(d.surahNames[surah] ?? '');
+        continue;
+      }
+      if (printedLine.kind == _lineBasmala) {
+        final surah = _surahOfLine(d, page, printedLine);
+        final header = basmalaHeaderForDisplay(surah, d.basmalaHeaders[surah]);
+        rows[index] = header == null
+            ? const _PageRow.empty()
+            : _PageRow.basmala(header);
+        continue;
+      }
+      final words = <String>[];
+      for (final segment in printedLine.segments) {
+        final ref = (segment.$1, segment.$2);
+        final verse = d.ayahByRef[ref];
+        if (verse == null) continue;
+        final verseTokens = tokens.putIfAbsent(
+          ref,
+          () => _tokens(verse.canonicalText),
+        );
+        var cursor = cursors[ref] ?? 0;
+        for (var i = 0; i < segment.$3 && cursor < verseTokens.length; i++) {
+          words.add(verseTokens[cursor]);
+          cursor++;
+        }
+        cursors[ref] = cursor;
+      }
+      if (words.isEmpty) continue;
+      final text = words.join(' ');
+      rows[index] = _PageRow.text(text);
+      textLines.add(text);
+    }
+    return (rows: rows, textLines: textLines);
+  }
+
+  /// The surah a banner or basmala line belongs to: the next line that
+  /// carries words names it.
+  int _surahOfLine(_ReaderData d, int page, _PrintedLine line) {
+    for (final other in d.layoutByPage?[page] ?? const <_PrintedLine>[]) {
+      if (other.line < line.line) continue;
+      for (final segment in other.segments) {
+        if (segment.$1 > 0) return segment.$1;
+      }
+    }
+    return 0;
+  }
+
+  /// Widest of the given text lines at [size].
+  double _widestOf(List<String> lines, double size, _WordMeasurer m) {
+    var widest = 0.0;
+    for (final line in lines) {
+      final width = _widthOfText(line, size);
+      if (width > widest) widest = width;
+    }
+    return widest;
+  }
+
+  double _widthOfText(String text, double size) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          fontFamily: 'KFGQPC Hafs Uthmanic Script',
+          fontSize: size,
+        ),
+      ),
+      textDirection: TextDirection.rtl,
+      maxLines: 1,
+    )..layout();
+    return painter.width;
+  }
+
+  /// Splits an ayah into printed tokens: standalone Mushaf marks (rub
+  /// el hizb) belong to the word that follows them, as printed.
+  static const _standaloneMarks = {'\u06de', '\u06e9', '\u06dd'};
+  static final _whitespace = RegExp(r'[\s\u00a0]+');
+
+  List<String> _tokens(String text) {
+    final out = <String>[];
+    var pending = '';
+    // The source separates the ayah-number glyph with U+00A0, which is
+    // not an ASCII space: split on any whitespace so the marker is its
+    // own token, exactly as the printed layout counts it.
+    for (final token in text.split(_whitespace)) {
+      if (token.isEmpty) continue;
+      if (token.split('').every(_standaloneMarks.contains)) {
+        pending += token;
+        continue;
+      }
+      out.add(pending + token);
+      pending = '';
+    }
+    if (pending.isNotEmpty) {
+      if (out.isEmpty) {
+        out.add(pending);
+      } else {
+        out[out.length - 1] += pending;
+      }
+    }
+    return out;
+  }
+
+  /// Greedy flow into lines that fill the page width.
+  List<List<String>> _flowLines(
+    List<Ayah> ayahs,
+    double pageWidth,
+    double size,
+    _WordMeasurer measurer,
+  ) {
+    final lines = <List<String>>[];
+    var current = <String>[];
+    var width = 0.0;
+    for (final ayah in ayahs) {
+      final words = ayah.canonicalText.split(' ').where((w) => w.isNotEmpty);
+      for (final word in words) {
+        final wordWidth = measurer.widthOf(word, size);
+        final added = current.isEmpty
+            ? wordWidth
+            : measurer.spaceAt(size) + wordWidth;
+        if (current.isNotEmpty && width + added > pageWidth) {
+          lines.add(current);
+          current = [word];
+          width = wordWidth;
+        } else {
+          current.add(word);
+          width += added;
+        }
+      }
+    }
+    if (current.isNotEmpty) lines.add(current);
+    return lines;
+  }
+
+  /// Widest row at the fitted size, used to keep the page honest when
+  /// the type size is at its floor.
+  double _widthOfRow(_PageRow row, TextStyle style) {
+    final text = row.text;
+    if (text == null) return 0;
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.rtl,
+      maxLines: 1,
+    )..layout();
+    return painter.width;
+  }
+
+  /// Surah banner across the top of the page (the printed page carries
+  /// the surah name in a framed band above the 15 text lines).
+  Widget _surahBanner(BuildContext context, String name) {
+    final p = context.palette;
+    return SizedBox(
+      height: _bannerHeight,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 2),
+        padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 10),
+        decoration: BoxDecoration(
+          color: p.well,
+          border: Border.all(color: p.gilt, width: 1.2),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Expanded(child: _BannerFlourish(color: p.gilt)),
             Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
-                header,
-                textAlign: TextAlign.center,
+                name,
                 style: TextStyle(
-                  fontFamily: 'KFGQPC Hafs Uthmanic Script',
-                  fontSize: fontSize,
-                  height: 1.9,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: p.primary,
                 ),
               ),
             ),
-          );
-        }
-      }
-      lastSurah = ayah.surahId;
+            Expanded(child: _BannerFlourish(color: p.gilt, mirrored: true)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _pageRow(
+    BuildContext context,
+    _ReaderData d,
+    _PageRow row,
+    TextStyle style,
+    double rowHeight,
+    int page,
+    double pageWidth,
+  ) {
+    final p = context.palette;
+    final text = row.text;
+    if (text != null) {
+      final ayah = _ayahForLine(d, page, text);
       final playing = ref.watch(playerProvider).item;
       final isPlayingThis =
+          ayah != null &&
           playing != null &&
           playing.surah == ayah.surahId &&
           playing.ayah == ayah.ayahNumber;
-      children.add(
-        InkWell(
-          onTap: () => _ayahSheet(context, d, ayah),
-          child: Container(
-            // Phase 9 a11y: every ayah is a >=48dp touch target.
-            constraints: const BoxConstraints(minHeight: 48),
-            alignment: AlignmentDirectional.centerStart,
-            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-            decoration: isPlayingThis
-                ? BoxDecoration(
-                    color: p.well,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: p.gilt),
-                  )
-                : null,
-            child: Semantics(
-              button: true,
-              selected: isPlayingThis,
-              hint: context.tr(
-                'اضغط لفتح بطاقة الآية',
-                'Tap to open ayah actions',
-              ),
-              label: isPlayingThis
-                  ? context.tr('الآية التي تُشغَّل الآن', 'Ayah now playing')
-                  : null,
-              child: Text(
-                ayah.canonicalText,
-                style: TextStyle(
-                  fontFamily: 'KFGQPC Hafs Uthmanic Script',
-                  fontSize: fontSize,
-                  height: 1.9,
-                ),
-              ),
+      // Justification: a printed Mushaf fills every line to the page
+      // width. The line is stretched from its start edge towards the
+      // page edge, never squeezed, and the stretch is capped so a short
+      // line is not visibly distorted.
+      final width = _widthOfRow(row, style);
+      final scale = width <= 0 ? 1.0 : (pageWidth / width).clamp(1.0, 1.25);
+      return Container(
+        alignment: AlignmentDirectional.centerStart,
+        decoration: isPlayingThis
+            ? BoxDecoration(
+                color: p.well,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: p.gilt),
+              )
+            : null,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Transform(
+            // Anchor the stretch at the line's start edge (the page
+            // is right-to-left in both interface languages, D-17), so
+            // a short line grows towards the page edge.
+            alignment: Alignment.centerRight,
+            transform: Matrix4.diagonal3Values(scale, 1, 1),
+            child: Text(
+              text,
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.visible,
+              style: style,
             ),
           ),
         ),
       );
     }
-    // D-17: at large text scales the page scrolls vertically.
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
-      ),
-    );
+    final banner = row.banner;
+    if (banner != null) {
+      return _surahBanner(context, banner);
+    }
+    final basmala = row.basmala;
+    if (basmala != null) {
+      return Center(
+        child: Text(basmala, maxLines: 1, softWrap: false, style: style),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  /// The ayah a printed line starts, so tapping a line opens that
+  /// ayah's card. Lines that continue an ayah resolve to it too.
+  Ayah? _ayahForLine(_ReaderData d, int page, String text) {
+    final ayahs = d.ayahsByPage[page] ?? const <Ayah>[];
+    for (final ayah in ayahs) {
+      if (text.isNotEmpty && ayah.canonicalText.contains(text)) return ayah;
+    }
+    return ayahs.isEmpty ? null : ayahs.first;
   }
 
   Future<void> _playCurrentPage(BuildContext context) async {
@@ -801,6 +1202,70 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   }
 }
 
+/// One printed line of a Mushaf page (or the surah plate / basmala
+/// that sit on the free lines above a surah's first ayah).
+class _PageRow {
+  const _PageRow.text(String this.text) : basmala = null, banner = null;
+  const _PageRow.basmala(String this.basmala) : text = null, banner = null;
+  const _PageRow.banner(String this.banner) : text = null, basmala = null;
+  const _PageRow.empty() : text = null, basmala = null, banner = null;
+
+  final String? text;
+  final String? basmala;
+  final String? banner;
+}
+
+/// Measures one word at a reference size; widths scale linearly with
+/// the type size, so fitting a page costs one layout per distinct word.
+class _WordMeasurer {
+  static const _reference = 28.0;
+  final Map<String, double> _cache = {};
+  final TextPainter _painter = TextPainter(
+    textDirection: TextDirection.rtl,
+    maxLines: 1,
+  );
+
+  double widthOf(String word, double size) {
+    final cached = _cache[word];
+    final base =
+        cached ??
+        () {
+          _painter.text = TextSpan(
+            text: word,
+            style: const TextStyle(
+              fontFamily: 'KFGQPC Hafs Uthmanic Script',
+              fontSize: _reference,
+            ),
+          );
+          _painter.layout();
+          final width = _painter.width;
+          _cache[word] = width;
+          return width;
+        }();
+    return base * size / _reference;
+  }
+
+  double spaceAt(double size) {
+    final cached = _cache[' '];
+    final base =
+        cached ??
+        () {
+          _painter.text = const TextSpan(
+            text: ' ',
+            style: TextStyle(
+              fontFamily: 'KFGQPC Hafs Uthmanic Script',
+              fontSize: _reference,
+            ),
+          );
+          _painter.layout();
+          final width = _painter.width;
+          _cache[' '] = width;
+          return width;
+        }();
+    return base * size / _reference;
+  }
+}
+
 class _SheetAction extends StatelessWidget {
   const _SheetAction({
     required this.icon,
@@ -825,4 +1290,54 @@ class _SheetAction extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Small gold flourish at each end of the surah banner. Drawn in code:
+/// the repo bundles no ornament artwork (only the Hafs font), so the
+/// banner ends are an approximation of the printed frame.
+class _BannerFlourish extends StatelessWidget {
+  const _BannerFlourish({required this.color, this.mirrored = false});
+  final Color color;
+  final bool mirrored;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _FlourishPainter(color: color, mirrored: mirrored),
+      size: const Size(double.infinity, 14),
+    );
+  }
+}
+
+class _FlourishPainter extends CustomPainter {
+  const _FlourishPainter({required this.color, required this.mirrored});
+  final Color color;
+  final bool mirrored;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1;
+    canvas.save();
+    if (mirrored) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    final w = size.width;
+    final h = size.height;
+    final path = Path()
+      ..moveTo(0, h / 2)
+      ..quadraticBezierTo(w * 0.12, h * 0.1, w * 0.24, h / 2)
+      ..quadraticBezierTo(w * 0.36, h * 0.9, w * 0.48, h / 2);
+    canvas.drawPath(path, paint);
+    canvas.drawCircle(Offset(w * 0.06, h / 2), 1.6, paint);
+    canvas.drawCircle(Offset(w * 0.54, h / 2), 1.2, paint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_FlourishPainter old) =>
+      old.color != color || old.mirrored != mirrored;
 }

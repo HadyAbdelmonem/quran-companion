@@ -124,14 +124,9 @@ void main() {
 
       // Ayah bottom sheet + note dialog from the reader.
       await go(tester, '/mushaf/reader?page=1');
-      final ayahText = find.textContaining('نص اختبار صفحة 1 آية 1');
-      // At 200% the ayah may sit under the pager; invoke its tap
-      // handler directly — this test judges the sheet/dialog layout.
-      final inkWell = find.ancestor(
-        of: ayahText.first,
-        matching: find.byType(InkWell),
-      );
-      tester.widget<InkWell>(inkWell.first).onTap!();
+      // The printed page is one touch target: tapping the line opens
+      // that ayah's sheet. This test judges the sheet/dialog layout.
+      await tester.tapAt(tester.getCenter(find.byType(PageView)));
       final note = find.text(english ? 'Note' : 'ملاحظة');
       for (var i = 0; i < 30 && note.evaluate().isEmpty; i++) {
         await tester.pump(const Duration(milliseconds: 100));
