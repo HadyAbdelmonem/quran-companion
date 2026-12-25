@@ -33,6 +33,10 @@ import 'package:quran_companion/core/database/app_database.dart';
 import 'package:quran_companion/core/database/providers.dart';
 import 'package:quran_companion/core/database/recitation_database.dart';
 import 'package:quran_companion/features/adhkar/adhkar_seed.dart';
+import 'package:quran_companion/features/audio/audio_providers.dart'
+    show audioStorageDirProvider;
+import 'package:quran_companion/features/recitation/recitation_providers.dart'
+    show modelsDirProvider, recordingsDirProvider;
 import 'package:quran_companion/features/content/content_repository.dart';
 import 'package:quran_companion/core/theme/app_theme.dart';
 import 'package:quran_companion/features/reader/reader_screen.dart'
@@ -127,6 +131,7 @@ RecitationDatabase? _recitation;
 typedef _Line = ({int line, int kind, List<(int, int, int)> segments});
 Map<int, List<_Line>>? _layout;
 Set<String> _basmalaTexts = {};
+late Directory _mediaDir;
 
 /// The bundled printed layout, read once outside the widget clock.
 Future<Map<int, List<_Line>>?> _loadLayoutAsset() async {
@@ -162,6 +167,8 @@ Future<void> _seed() async {
   await AdhkarSeedImporter(db).importSeedJson(
     await rootBundle.loadString('assets/content/adhkar_seed.json'),
   );
+  final media = Directory.systemTemp.createTempSync("qc_screenshots");
+  _mediaDir = media;
   _layout = await _loadLayoutAsset();
   final headers = await (db.select(db.basmalaHeaders)).get();
   _basmalaTexts = {for (final h in headers) h.headerText};
@@ -194,6 +201,11 @@ Future<void> _pumpApp(
         appDatabaseProvider.overrideWithValue(db),
         recitationDatabaseProvider.overrideWithValue(_recitation!),
         mushafLayoutProvider.overrideWith((ref) async => _layout),
+        // The audio and recitation screens read the app documents
+        // directory, which the test binding does not provide.
+        audioStorageDirProvider.overrideWith((ref) async => _mediaDir),
+        recordingsDirProvider.overrideWith((ref) async => _mediaDir),
+        modelsDirProvider.overrideWith((ref) async => _mediaDir),
       ],
       child: const RepaintBoundary(key: _shotKey, child: QuranCompanionApp()),
     ),
@@ -237,6 +249,11 @@ void main() {
   });
 
   /// Every screen, light, 360x800.
+  ///
+  /// Not rendered here: the recitation screen. It opens the microphone
+  /// (package:record) on first build, and a widget test has no platform
+  /// channel for it, so the screen cannot be screenshotted without a
+  /// device. That is a limitation of this harness, not of the screen.
   final screens = <String, String>{
     'home': '/',
     'mushaf_surah_list': '/mushaf',
@@ -246,9 +263,10 @@ void main() {
     'reader_page_262': '/mushaf/reader?page=262',
     'reader_page_483': '/mushaf/reader?page=483',
     'reader_page_604': '/mushaf/reader?page=604',
+    'audio': '/audio',
+    'audio_player': '/audio/player',
     'search': '/mushaf/search',
     'bookmarks': '/mushaf/bookmarks',
-    'recitation': '/recitation',
     'more': '/more',
     'adhkar_categories': '/more/adhkar',
     'memorization': '/more/memorization',
