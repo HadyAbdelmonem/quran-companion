@@ -451,7 +451,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   static const _lineHeightFactor = 1.45;
 
   /// Height of the surah banner above the 15 printed lines.
-  static const _bannerHeight = 24.0;
+  static const _bannerHeight = 36.0;
 
   /// Height of the page footer (page and hizb pills).
   static const _footerHeight = 22.0;
@@ -543,7 +543,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                         // A page with fewer than 15 printed lines is an
                         // opening page, which the print centres rather
                         // than justifies to both edges.
-                        centered: !layout.atMax,
+                        centered:
+                            layout.rows.length < _pageLineCount ||
+                            !layout.atMax,
                       ),
                     ),
                   _pageFooter(context, d, page),
@@ -848,27 +850,24 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     );
   }
 
-  /// Surah banner across the top of the page (the printed page carries
-  /// the surah name in a framed band above the 15 text lines).
+  /// Surah banner across the top of the page: the surah name in an
+  /// ornate frame, as the print draws it (owner reference, 25 Dec 2026:
+  /// a gold frame with scrollwork end-caps either side of the name).
   Widget _surahBanner(BuildContext context, String name) {
     final p = context.palette;
     return SizedBox(
       height: _bannerHeight,
       child: Container(
         margin: const EdgeInsets.only(bottom: 2),
-        padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 10),
-        decoration: BoxDecoration(
-          color: p.well,
-          border: Border.all(color: p.gilt, width: 1.2),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          children: [
-            Expanded(child: _BannerFlourish(color: p.gilt)),
-            Padding(
+        child: CustomPaint(
+          painter: _SurahBandPainter(ink: p.gilt, fill: p.well),
+          child: Center(
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 name,
+                maxLines: 1,
+                softWrap: false,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -876,8 +875,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                 ),
               ),
             ),
-            Expanded(child: _BannerFlourish(color: p.gilt, mirrored: true)),
-          ],
+          ),
         ),
       ),
     );
@@ -1397,49 +1395,149 @@ class _SheetAction extends StatelessWidget {
 /// banner ends are an approximation of the printed frame.
 /// Draws the surah plate: a gold frame with a scrollwork end-cap at
 /// each side of the name, after the owner's reference screenshots.
-class _BannerFlourish extends StatelessWidget {
-  const _BannerFlourish({required this.color, this.mirrored = false});
-  final Color color;
-  final bool mirrored;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _FlourishPainter(color: color, mirrored: mirrored),
-      size: const Size(double.infinity, 14),
-    );
-  }
-}
-
-class _FlourishPainter extends CustomPainter {
-  const _FlourishPainter({required this.color, required this.mirrored});
-  final Color color;
-  final bool mirrored;
+class _SurahBandPainter extends CustomPainter {
+  const _SurahBandPainter({required this.ink, required this.fill});
+  final Color ink;
+  final Color fill;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
+    final frame = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      const Radius.circular(5),
+    );
+    canvas.drawRRect(frame, Paint()..color = fill);
+    canvas.drawRRect(
+      frame,
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.7,
+    );
+    final inner = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(2.4),
+      const Radius.circular(4),
+    );
+    canvas.drawRRect(
+      inner,
+      Paint()
+        ..color = ink.withValues(alpha: 0.6)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.9,
+    );
+    final endWidth = (size.height * 2.6).clamp(40.0, size.width * 0.3);
+    _end(canvas, size, endWidth, mirrored: false);
+    _end(canvas, size, endWidth, mirrored: true);
+  }
+
+  /// One end-cap: the arabesque the print draws either side of the
+  /// surah name - a cloud-edged field, a central rosette, scroll curls
+  /// around it, and an almond lobe that reaches the frame edge.
+  void _end(
+    Canvas canvas,
+    Size size,
+    double endWidth, {
+    required bool mirrored,
+  }) {
+    final h = size.height;
+    final mid = h / 2;
     canvas.save();
     if (mirrored) {
       canvas.translate(size.width, 0);
       canvas.scale(-1, 1);
     }
-    final w = size.width;
-    final h = size.height;
-    final path = Path()
-      ..moveTo(0, h / 2)
-      ..quadraticBezierTo(w * 0.12, h * 0.1, w * 0.24, h / 2)
-      ..quadraticBezierTo(w * 0.36, h * 0.9, w * 0.48, h / 2);
-    canvas.drawPath(path, paint);
-    canvas.drawCircle(Offset(w * 0.06, h / 2), 1.6, paint);
-    canvas.drawCircle(Offset(w * 0.54, h / 2), 1.2, paint);
+    final edge = 3.4;
+    final eW = endWidth;
+    final stroke = (h * 0.045).clamp(1.0, 1.6);
+    final line = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    final fine = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke * 0.75;
+
+    // Cloud edge between the ornament and the name's field: two soft
+    // lobes meeting at a point level with the rosette.
+    canvas.drawPath(
+      Path()
+        ..moveTo(eW, edge)
+        ..quadraticBezierTo(
+          eW - eW * 0.26,
+          edge + (mid - edge) * 0.45,
+          eW - eW * 0.05,
+          mid,
+        )
+        ..quadraticBezierTo(
+          eW - eW * 0.26,
+          h - edge - (mid - edge) * 0.45,
+          eW,
+          h - edge,
+        ),
+      fine,
+    );
+
+    final rosetteR = (h * 0.17).clamp(3.0, eW * 0.16);
+    final rosette = Offset(eW * 0.52, mid);
+
+    // Almond lobe reaching the frame edge, with the bud inside it.
+    final almond = Path()
+      ..moveTo(edge + 0.8, mid)
+      ..quadraticBezierTo(eW * 0.13, mid - rosetteR * 1.25, eW * 0.28, mid)
+      ..quadraticBezierTo(eW * 0.13, mid + rosetteR * 1.25, edge + 0.8, mid)
+      ..close();
+    canvas.drawPath(almond, Paint()..color = Color.lerp(fill, ink, 0.07)!);
+    canvas.drawPath(almond, line);
+    // The bud inside the lobe is a curl, not a dot: a dot read as an eye.
+    canvas.drawArc(
+      Rect.fromCircle(center: Offset(eW * 0.135, mid), radius: rosetteR * 0.45),
+      1.1,
+      4.6,
+      false,
+      fine,
+    );
+
+    // Rosette.
+    canvas.drawCircle(rosette, rosetteR, line);
+    canvas.drawCircle(rosette, rosetteR * 0.55, fine);
+    canvas.drawCircle(rosette, rosetteR * 0.22, Paint()..color = ink);
+
+    // Scroll curls: a pair hugging the rosette and a pair out towards
+    // the cloud edge, so the ornament reaches in from the end.
+    for (final pair in [
+      (rosette.dx + rosetteR * 1.9, rosetteR * 0.95, eW * 0.78),
+      (rosette.dx - rosetteR * 1.6, rosetteR * 0.85, eW * 0.30),
+    ]) {
+      for (final up in [true, false]) {
+        final sign = up ? -1.0 : 1.0;
+        final centre = Offset(pair.$1, mid + sign * rosetteR * 1.6);
+        canvas.drawArc(
+          Rect.fromCircle(center: centre, radius: pair.$2),
+          (up ? 1.0 : 3.3) + (pair.$3 > eW * 0.5 ? 0.0 : 0.4),
+          4.6,
+          false,
+          fine,
+        );
+        canvas.drawCircle(
+          centre,
+          stroke * 0.9,
+          Paint()..color = ink.withValues(alpha: 0.9),
+        );
+      }
+    }
+    // Beads at the ornament's top and bottom corners.
+    for (final y in [edge + h * 0.07, h - edge - h * 0.07]) {
+      canvas.drawCircle(
+        Offset(eW * 0.62, y),
+        stroke * 0.9,
+        Paint()..color = ink.withValues(alpha: 0.9),
+      );
+    }
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_FlourishPainter old) =>
-      old.color != color || old.mirrored != mirrored;
+  bool shouldRepaint(_SurahBandPainter old) =>
+      old.ink != ink || old.fill != fill;
 }
