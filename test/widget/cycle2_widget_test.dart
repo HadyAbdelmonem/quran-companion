@@ -196,7 +196,10 @@ void main() {
       final clear = find.text(
         english ? 'Clear all local data' : 'مسح كل البيانات المحلية',
       );
-      for (var i = 0; i < 30 && clear.evaluate().isEmpty; i++) {
+      // 60 drags, not 30: the settings list grew a taller font-size
+      // preview when the default reader size went to 44 (owner decision,
+      // 25 Dec 2026), and at 200% text scale 30 no longer reached the end.
+      for (var i = 0; i < 60 && clear.evaluate().isEmpty; i++) {
         await tester.drag(find.byType(ListView).first, const Offset(0, -400));
         await tester.pump(const Duration(milliseconds: 100));
       }

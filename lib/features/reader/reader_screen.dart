@@ -271,7 +271,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     _wirdRepo = ref.read(wirdRepositoryProvider);
     final data = ref.watch(_readerDataProvider);
     final settings = ref.watch(settingsProvider).value;
-    final fontSize = settings?.readerFontSize ?? 28;
+    final fontSize = settings?.readerFontSize ?? 44;
     final immersive = settings?.immersiveReader ?? false;
     final showChrome = !immersive || _chromeVisible;
     return Scaffold(
@@ -456,6 +456,17 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   /// Height of the page footer (page and hizb pills).
   static const _footerHeight = 22.0;
 
+  /// Top of the reader's font-size slider. The page's fitted maximum is
+  /// what this setting renders at.
+  static const _maxFontSize = 44.0;
+
+  /// Smallest share of the fitted maximum the slider can ask for.
+  static const _minFontRatio = 0.55;
+
+  /// Size the fallback flow breaks lines at when a page has no printed
+  /// layout (synthetic content only).
+  static const _flowReference = 28.0;
+
   Widget _pageView(
     BuildContext context,
     _ReaderData d,
@@ -529,6 +540,10 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                         rowHeight,
                         page,
                         pageWidth,
+                        // A page with fewer than 15 printed lines is an
+                        // opening page, which the print centres rather
+                        // than justifies to both edges.
+                        centered: !layout.atMax,
                       ),
                     ),
                   _pageFooter(context, d, page),
@@ -545,7 +560,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   /// every line is the printed Mushaf line (same words, same breaks) and
   /// only the type size is fitted; otherwise the text is flowed. The
   /// surah plate and basmala take their printed lines either way.
-  ({List<_PageRow> rows, double size}) _layoutPage(
+  ({List<_PageRow> rows, double size, bool atMax}) _layoutPage(
     _ReaderData d,
     int page,
     List<Ayah> ayahs,
@@ -562,8 +577,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       textLines = built.textLines;
     } else {
       // No printed layout for this page: flow the text into the grid.
+      // Flow the fallback at a fixed reference size, not the reader's
+      // setting: the line breaks of a page must not depend on how large
+      // the reader likes its type.
       final measurer = _WordMeasurer();
-      var size = baseSize;
+      var size = _flowReference;
       var flowed = _flowLines(ayahs, pageWidth, size, measurer);
       while (flowed.length > _pageLineCount && size > 12) {
         size -= 0.5;
@@ -593,16 +611,24 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       }
     }
     // Fit one type size to the page: the widest printed line sets it,
-    // and 15 lines must fit the height.
+    // The largest type the page can hold: the widest printed line sets
+    // it, and the page's line count sets it.
     final measurer = _WordMeasurer();
-    var size = baseSize;
-    final widest = _widestOf(textLines, size, measurer);
-    if (widest > pageWidth) {
-      size = (size * pageWidth / widest).clamp(10.0, baseSize);
-    }
+    final widest = _widestOf(textLines, baseSize, measurer);
+    final byWidth = widest > 0
+        ? baseSize * pageWidth / widest
+        : double.infinity;
     final byHeight = pageHeight / (rows.length * _lineHeightFactor);
-    if (size > byHeight) size = byHeight;
-    return (rows: rows, size: size);
+    final maxSize = byWidth < byHeight ? byWidth : byHeight;
+    // The reader's own size control scales the page against that maximum
+    // (owner decision, 25 Dec 2026): the largest setting fills the page
+    // as the print does, and smaller settings shrink the type without
+    // touching the printed line breaks. It used to act as a cap, which
+    // the width fit already met, so moving it changed nothing.
+    final ratio = (baseSize / _maxFontSize).clamp(_minFontRatio, 1.0);
+    final floor = maxSize < 8.0 ? maxSize : 8.0;
+    final size = (maxSize * ratio).clamp(floor, maxSize);
+    return (rows: rows, size: size, atMax: ratio >= 0.999);
   }
 
   /// Builds the page's rows straight from the bundled printed layout:
@@ -864,8 +890,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     TextStyle style,
     double rowHeight,
     int page,
-    double pageWidth,
-  ) {
+    double pageWidth, {
+    bool centered = false,
+  }) {
     final p = context.palette;
     final text = row.text;
     if (text != null) {
@@ -881,9 +908,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       // page edge, never squeezed, and the stretch is capped so a short
       // line is not visibly distorted.
       final width = _widthOfRow(row, style);
-      final scale = width <= 0 ? 1.0 : (pageWidth / width).clamp(1.0, 1.25);
+      final scale = centered || width <= 0
+          ? 1.0
+          : (pageWidth / width).clamp(1.0, 1.25);
       return Container(
-        alignment: AlignmentDirectional.centerStart,
+        alignment: centered
+            ? Alignment.center
+            : AlignmentDirectional.centerStart,
         decoration: isPlayingThis
             ? BoxDecoration(
                 color: p.well,
@@ -893,7 +924,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
             : null,
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
+          alignment: centered
+              ? Alignment.center
+              : AlignmentDirectional.centerStart,
           child: Transform(
             // Anchor the stretch at the line's start edge (the page
             // is right-to-left in both interface languages, D-17), so
@@ -1362,6 +1395,8 @@ class _SheetAction extends StatelessWidget {
 /// Small gold flourish at each end of the surah banner. Drawn in code:
 /// the repo bundles no ornament artwork (only the Hafs font), so the
 /// banner ends are an approximation of the printed frame.
+/// Draws the surah plate: a gold frame with a scrollwork end-cap at
+/// each side of the name, after the owner's reference screenshots.
 class _BannerFlourish extends StatelessWidget {
   const _BannerFlourish({required this.color, this.mirrored = false});
   final Color color;

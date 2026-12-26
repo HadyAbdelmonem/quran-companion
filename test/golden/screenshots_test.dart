@@ -185,6 +185,7 @@ Future<void> _pumpApp(
   String language = 'ar',
   Size size = const Size(360, 800),
   int frames = 60,
+  double? fontSize,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -194,6 +195,9 @@ Future<void> _pumpApp(
   await repo.setSetting('onboarding_seen', onboarded ? 'true' : 'false');
   await repo.setSetting('language', language);
   await repo.setSetting('theme_mode', theme);
+  if (fontSize != null) {
+    await repo.setSetting('reader_font_size', '$fontSize');
+  }
   appRouter.go(path);
   await tester.pumpWidget(
     ProviderScope(
@@ -439,6 +443,54 @@ void main() {
       }
     }
   }
+
+  // Owner question, 25 Dec 2026: does the font size control work on the
+  // Mushaf page, and does the printed line division survive a change?
+  // These render the extremes and the default on an opening page, a
+  // second opening page and a full page, and record the line texts so a
+  // size change can be shown to leave the words per line untouched.
+  final lineTexts = <String, List<String>>{};
+  for (final page in const [1, 2, 262]) {
+    for (final size in const [20.0, 28.0, 44.0]) {
+      testWidgets('font size ${size.round()} on page $page', (tester) async {
+        await _pumpApp(
+          tester,
+          path: '/mushaf/reader?page=$page',
+          size: const Size(360, 800),
+          fontSize: size,
+        );
+        final texts = <String>[];
+        for (final element
+            in find
+                .byWidgetPredicate(
+                  (w) =>
+                      w is Text &&
+                      w.style?.fontFamily == 'KFGQPC Hafs Uthmanic Script',
+                )
+                .evaluate()) {
+          final data = (element.widget as Text).data;
+          if (data != null && data.isNotEmpty) texts.add(data);
+        }
+        lineTexts['$page@${size.round()}'] = texts;
+        // ignore: avoid_print
+        print(
+          'FONTSIZE page $page size ${size.round()} lines=${texts.length} '
+          'chars=${texts.join().length}',
+        );
+        await _shoot(tester, 'font_${page}_${size.round()}');
+      });
+    }
+  }
+
+  testWidgets('font size keeps the printed lines', (tester) async {
+    for (final page in const [1, 2, 262]) {
+      final small = lineTexts['$page@20'];
+      final large = lineTexts['$page@44'];
+      expect(small, isNotNull, reason: 'page $page at 20');
+      expect(large, isNotNull, reason: 'page $page at 44');
+      expect(large, equals(small), reason: 'page $page lines changed');
+    }
+  });
 
   testWidgets('screenshot dhikr card (360x800)', (tester) async {
     await _pumpApp(tester, path: '/more/adhkar');

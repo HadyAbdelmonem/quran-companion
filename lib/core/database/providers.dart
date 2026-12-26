@@ -209,7 +209,7 @@ extension BumpData on WidgetRef {
 class AppSettings {
   const AppSettings({
     this.themeMode = ThemeMode.system,
-    this.readerFontSize = 28,
+    this.readerFontSize = 44,
     this.wirdUnit = WirdUnit.pages,
     this.wirdTarget = 1,
     this.keepRecordings = false,
@@ -333,7 +333,7 @@ String? _emptyToNull(String? v) => (v == null || v.isEmpty) ? null : v;
 /// bounded on load AND on set, so a damaged row (NaN, 1e9, 'garbage')
 /// can never crash a Slider or schedule nonsense.
 double clampReaderFontSize(double? v) =>
-    (v == null || !v.isFinite) ? 28 : v.clamp(20, 44);
+    (v == null || !v.isFinite) ? 44 : v.clamp(20, 44);
 int clampWirdTarget(int? v) => (v ?? 1).clamp(1, 6236);
 double clampUiTextScale(double? v) =>
     (v == null || !v.isFinite) ? 1.0 : v.clamp(0.85, 1.5);
